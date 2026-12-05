@@ -8,6 +8,7 @@ title: Haiku週次まとめ一覧
 Claude Haiku（Anthropic API）が自動生成した週次ダイジェスト。毎週土曜 13:00 に自動実行。
 
 <ul class="article-list">
+  <li><a href="{{ site.baseurl }}/articles/haiku_weekly/2026-1205">11/28〜12/5</a><span class="date">2026-12-05</span></li>
   <li><a href="{{ site.baseurl }}/articles/haiku_weekly/2026-1128">11/21〜11/28</a><span class="date">2026-11-28</span></li>
   <li><a href="{{ site.baseurl }}/articles/haiku_weekly/2026-1121">11/14〜11/21</a><span class="date">2026-11-21</span></li>
   <li><a href="{{ site.baseurl }}/articles/haiku_weekly/2026-1114">11/7〜11/14</a><span class="date">2026-11-14</span></li>
