@@ -14,6 +14,7 @@ Claude Sonnet による全モデル横断の評価付き。
 毎月第1土曜日に自動生成。
 
 <ul class="article-list">
+  <li><a href="{{ site.baseurl }}/articles/compare/2026-1205">11/28〜12/5</a><span class="date">2026-12-05</span></li>
   <li><a href="{{ site.baseurl }}/articles/compare/2026-1128">11/21〜11/28</a><span class="date">2026-11-28</span></li>
   <li><a href="{{ site.baseurl }}/articles/compare/2026-1121">11/14〜11/21</a><span class="date">2026-11-21</span></li>
   <li><a href="{{ site.baseurl }}/articles/compare/2026-1114">11/7〜11/14</a><span class="date">2026-11-14</span></li>
