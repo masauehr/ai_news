@@ -140,6 +140,7 @@ Haiku 週次まとめ（`run_ai_news_haiku.sh`）は、生成前に
 
 ### Haiku月次まとめ（Claude Haiku）
 
+- [2026年12月](./articles/haiku_monthly/2026-12.md)
 - [2026年11月](./articles/haiku_monthly/2026-11.md)
 - [2026年10月](./articles/haiku_monthly/2026-10.md)
 - [2026年9月](./articles/haiku_monthly/2026-09.md)
