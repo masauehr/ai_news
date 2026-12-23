@@ -2,10 +2,10 @@
 """
 generate_compare.py — 複数モデルの週次記事を並べた比較ページを生成する
 
-メイン比較（2カラム）: Ollama（qwen3.6:35b-mlx） vs Claude Haiku
-追加ローカルモデル（縦積み・任意）: articles/weekly_<variant>/ に記事があれば下段に追加
+比較は Ollama（qwen3.6:35b-mlx） と Claude Haiku が必須。追加ローカルモデルは articles/weekly_<variant>/ に記事があれば追加する。
+【2026-12-23 変更】全モデルを同じ2列グリッドに並べる（従来は主2枚＋追加モデル縦積み。weather_digest と同じ並べ方）。
   - ornith   … ornith-1.5:35b（土曜 10:00 生成）
-  - nemotron … nemotron-3.5-lightning:30b-mlx（土曜 11:00 生成）
+  - muse     … muse-glimmer-1.5（土曜 11:00 生成）【2026-12-23 nemotron と交代】
   - qwen38   … qwen3.8:27b-mlx（土曜 12:00 生成）
 
 Claude Sonnet による比較・評価は、その週に揃っている全モデルを対象にする。
@@ -67,9 +67,9 @@ VARIANT_MODELS = [
         "schedule": "土曜 10:00 生成",
     },
     {
-        "key": "nemotron",
-        "badge": "🌩️ nemotron",
-        "model": "nemotron-3.5-lightning:30b-mlx",
+        "key": "muse",
+        "badge": "🔮 muse",
+        "model": "muse-glimmer-1.5",
         "schedule": "土曜 11:00 生成",
     },
     {
@@ -157,7 +157,7 @@ def collect_models(week_file: str, year: str) -> list:
     """その週に揃っている全モデルの記事を読み込み、描画用の dict リストを返す。
 
     返す各要素: {css, badge, model, schedule, content}
-      css   … CSSクラス接頭辞（ollama / haiku / ornith / nemotron）
+      css   … CSSクラス接頭辞（ollama / haiku / ornith / muse / qwen38）
     先頭2件（ollama / haiku）が無ければ空リストを返す（比較不成立）。
     """
     ollama_path = PROJECT_DIR / f"articles/weekly/{year}-{week_file}.md"
@@ -223,41 +223,18 @@ def _panel(m: dict) -> str:
 
 
 def build_compare_block(models: list, week_label: str, sonnet_eval_section: str) -> str:
-    """比較ヘッダー + メイン2カラム + 追加モデル縦積み + Sonnet評価 をまとめた Markdown を返す。"""
-    main_models = models[:2]      # ollama / haiku
-    extra_models = models[2:]     # ornith / nemotron ...
-
+    """比較ヘッダー + 全モデルの2列グリッド + Sonnet評価 をまとめた Markdown を返す。"""
+    # 【2026-12-23 変更】全モデルを同じ2列グリッド（compare-wrapper）に並べる。
+    # 従来は「主2枚（qwen3.6 / Haiku）＋追加モデルを下に縦積み」だったが、weather_digest と
+    # 同じ並べ方（順序＝ models の順、パネルが奇数なら最後の1枚は左に寄る）に統一した。
     meta_badges = [
-        '<span class="badge ollama">🖥️ qwen3.6</span> '
-        '<span style="font-family:monospace;font-size:0.82rem;color:#666">qwen3.6:35b-mlx（土曜 09:00 生成）</span>',
-        '<span style="margin: 0 0.5rem;">vs</span>',
-        '<span class="badge haiku">⚡ Claude</span> '
-        '<span style="font-family:monospace;font-size:0.82rem;color:#666">claude-haiku-4-5（土曜 13:00 生成）</span>',
+        f'<span class="badge {m["css"]}">{m["badge"]}</span> '
+        f'<span style="font-family:monospace;font-size:0.82rem;color:#666">{m["model"]}（{m["schedule"]}）</span>'
+        for m in models
     ]
-    for m in extra_models:
-        meta_badges.append(
-            f'<span class="badge {m["css"]}">{m["badge"]}</span> '
-            f'<span style="font-family:monospace;font-size:0.82rem;color:#666">{m["model"]}（{m["schedule"]}）</span>'
-        )
     meta_html = "\n    ".join(meta_badges)
 
-    main_panels = "\n\n".join(_panel(m) for m in main_models)
-
-    extra_block = ""
-    if extra_models:
-        extra_panels = "\n\n".join(_panel(m) for m in extra_models)
-        extra_block = f"""
-<div class="compare-extra-header">
-  <h2>🧩 追加ローカルモデル（比較用）</h2>
-  <p>メイン比較と同じ週・同じ収集条件で、別のローカルLLMが生成した週次まとめです。</p>
-</div>
-
-<div class="compare-extra">
-
-{extra_panels}
-
-</div>
-"""
+    all_panels = "\n\n".join(_panel(m) for m in models)
 
     return f"""<div class="compare-header">
   <h1>🔬 モデル比較（{week_label}）</h1>
@@ -268,10 +245,10 @@ def build_compare_block(models: list, week_label: str, sonnet_eval_section: str)
 
 <div class="compare-wrapper">
 
-{main_panels}
+{all_panels}
 
 </div>
-{extra_block}
+
 {sonnet_eval_section}"""
 
 

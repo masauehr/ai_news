@@ -30,3 +30,4 @@ scripts/com.user.ai_news_qwen38.plist
 
 # フェーズ2 事前収集の中間ファイル
 var/
+scripts/com.user.ai_news_muse.plist

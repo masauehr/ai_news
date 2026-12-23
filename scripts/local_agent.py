@@ -819,7 +819,7 @@ def main():
         "--variant",
         default="",
         help=(
-            "比較用サブモデルの識別子（例: ornith / nemotron）。"
+            "比較用サブモデルの識別子（例: ornith / muse）。"
             "指定時は articles/weekly_<variant>/ に保存し、README/index更新・月次生成は行わない。"
         ),
     )

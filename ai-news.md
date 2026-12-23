@@ -1206,3 +1206,11 @@ weather_digest で偽情報サイト（nihonnews.jp.net）へのリンクを複�
 - 実行スクリプト（`run_ai_news.sh`・`run_ai_news_haiku.sh`）は、絶対パスをスクリプト位置からの相対解決
   （`PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"`）に書き換え、公開リポジトリでの管理に戻した。
   以前は `.gitignore` に記載しながら追跡が続いていた（追跡開始後に追記したため除外が効いていなかった）。
+
+## 比較用サブモデルを nemotron から muse-glimmer-1.5 へ交代・比較ページを全モデル2列グリッド化（2026-12-23追記）
+
+- **交代の理由**: Sonnet 評価（全29週・星評価）の平均で nemotron-3.5-lightning は ★2.21 と最下位（2位 ornith ★3.26、Haiku ★3.27、qwen3.6 ★3.38）。ローカルLLM追加検証（コード生成・エージェント・ニュース作成）でも下位だった。
+- **新モデル**: `muse-glimmer-1.5`（Meta製30B・Apache 2.0・画像入力/ツール呼び出し/思考対応）。`AI_NEWS_VARIANT=muse` / `AI_NEWS_MODEL=muse-glimmer-1.5`、土曜 11:00、保存先 `articles/weekly_muse/`。**Ollama v0.40.25 以上が必須**（v0.40.23 では取得不可）。
+- **launchd**: `com.user.ai_news_nemotron` を停止して `~/Library/LaunchAgents/disabled/` へ退避、`com.user.ai_news_muse`（plist は非公開リポジトリ `local_configs/ai_news/scripts/`）を登録。旧 `articles/weekly_nemotron/`（〜12/19分）は残置。
+- **比較ページの並べ方**: 従来は「主2枚（qwen3.6 / Haiku）＋追加モデルを下に縦積み」だったが、weather_digest と同じく **全モデルを同じ2列グリッド（`compare-wrapper`）に並べる** 形に変更（`generate_compare.py` の `build_compare_block`、`_layouts/compare.html`）。
+- 過去の比較ページ（静的ファイル）は変更していない。nemotron の CSS も過去ページ用に残してある。

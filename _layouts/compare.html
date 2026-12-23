@@ -25,6 +25,8 @@
       --ornith-bg: #fff3e0;
       --nemotron-color: #4527a0;
       --nemotron-bg: #ede7f6;
+      --muse-color: #ad1457;
+      --muse-bg: #fce4ec;
       --qwen38-color: #00695c;
       --qwen38-bg: #e0f2f1;
     }
@@ -112,12 +114,13 @@
     .badge.haiku    { background: var(--haiku-bg);    color: var(--haiku-color); }
     .badge.ornith   { background: var(--ornith-bg);   color: var(--ornith-color); }
     .badge.nemotron { background: var(--nemotron-bg); color: var(--nemotron-color); }
+    .badge.muse     { background: var(--muse-bg);     color: var(--muse-color); }
     .badge.qwen38   { background: var(--qwen38-bg);   color: var(--qwen38-color); }
 
-    /* 2カラム比較エリア（メイン: Ollama vs Haiku） */
+    /* 2カラム比較エリア（全モデルを同じグリッドに並べる。奇数枚なら最後は左に寄る） */
     .compare-wrapper {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.5rem;
       align-items: start;
     }
@@ -166,6 +169,7 @@
     .haiku-panel    .panel-header-bar { background: var(--haiku-bg);    border-bottom-color: #ef9a9a; }
     .ornith-panel   .panel-header-bar { background: var(--ornith-bg);   border-bottom-color: #ffb74d; }
     .nemotron-panel .panel-header-bar { background: var(--nemotron-bg); border-bottom-color: #b39ddb; }
+    .muse-panel     .panel-header-bar { background: var(--muse-bg);     border-bottom-color: #f48fb1; }
     .qwen38-panel   .panel-header-bar { background: var(--qwen38-bg);   border-bottom-color: #4db6ac; }
 
     .model-badge {
@@ -179,6 +183,7 @@
     .haiku-panel    .model-badge { background: var(--haiku-color);    color: white; }
     .ornith-panel   .model-badge { background: var(--ornith-color);   color: white; }
     .nemotron-panel .model-badge { background: var(--nemotron-color); color: white; }
+    .muse-panel     .model-badge { background: var(--muse-color);     color: white; }
     .qwen38-panel   .model-badge { background: var(--qwen38-color);   color: white; }
 
     .model-name {
@@ -408,7 +413,7 @@
   <footer>
     <p>
       自動生成 by <a href="https://github.com/masauehr/ai_news" target="_blank" rel="noopener">masauehr/ai_news</a>
-      &nbsp;|&nbsp; Ollama ローカルLLM（qwen3.6 / ornith / nemotron / qwen3.8）× Claude Haiku 比較
+      &nbsp;|&nbsp; Ollama ローカルLLM（qwen3.6 / ornith / muse / qwen3.8）× Claude Haiku 比較
     </p>
   </footer>
 </body>

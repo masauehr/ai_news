@@ -34,7 +34,7 @@ ai_news/
 ├── articles/
 │   ├── weekly/YYYY-MMDD.md          # Ollama 週次記事（qwen3.6、土曜 09:00 自動生成）
 │   ├── weekly_ornith/YYYY-MMDD.md   # 比較用サブモデル記事（ornith-1.5:35b、土曜 10:00）
-│   ├── weekly_nemotron/YYYY-MMDD.md # 比較用サブモデル記事（nemotron-3.5-lightning、土曜 11:00）
+│   ├── weekly_muse/YYYY-MMDD.md     # 比較用サブモデル記事（muse-glimmer-1.5、土曜 11:00）【2026-12-23 nemotron と交代。旧 weekly_nemotron/ は〜12/19分を残置】
 │   ├── weekly_qwen38/YYYY-MMDD.md   # 比較用サブモデル記事（qwen3.8:27b-mlx、土曜 12:00）
 │   ├── haiku_weekly/YYYY-MMDD.md    # Haiku 週次記事（土曜 13:00 自動生成）
 │   ├── compare/YYYY-MMDD.md         # モデル比較ページ（13:00 以降 自動生成／全モデル横断）
@@ -48,7 +48,7 @@ ai_news/
     ├── run_ai_news_haiku.sh         # Haiku 実行スクリプト（launchd）
     ├── com.user.ai_news.plist       # launchd 設定（土曜 09:00 qwen3.6）
     ├── com.user.ai_news_ornith.plist    # launchd 設定（土曜 10:00 ornith）
-    ├── com.user.ai_news_nemotron.plist  # launchd 設定（土曜 11:00 nemotron）
+    ├── com.user.ai_news_muse.plist      # launchd 設定（土曜 11:00 muse）※旧 nemotron は 2026-12-23 に停止
     ├── com.user.ai_news_qwen38.plist    # launchd 設定（土曜 12:00 qwen3.8）
     └── com.user.ai_news_haiku.plist # launchd 設定（土曜 13:00 Haiku）
 ```
@@ -59,7 +59,7 @@ ai_news/
 |---|---|---|---|
 | `articles/weekly/YYYY-MMDD.md` | Ollama 週次まとめ（qwen3.6） | **自動生成**（09:00） | 毎週土曜 |
 | `articles/weekly_ornith/YYYY-MMDD.md` | 比較用サブモデル（ornith-1.5:35b） | **自動生成**（10:00） | 毎週土曜 |
-| `articles/weekly_nemotron/YYYY-MMDD.md` | 比較用サブモデル（nemotron-3.5-lightning） | **自動生成**（11:00） | 毎週土曜 |
+| `articles/weekly_muse/YYYY-MMDD.md` | 比較用サブモデル（muse-glimmer-1.5。2026-12-23に nemotron-3.5-lightning と交代） | **自動生成**（11:00） | 毎週土曜 |
 | `articles/weekly_qwen38/YYYY-MMDD.md` | 比較用サブモデル（qwen3.8:27b-mlx） | **自動生成**（12:00） | 毎週土曜 |
 | `articles/haiku_weekly/YYYY-MMDD.md` | Haiku 週次まとめ | **自動生成**（13:00） | 毎週土曜 |
 | `articles/compare/YYYY-MMDD.md` | モデル比較ページ（その週の全モデル） | **自動生成**（13:00以降） | 毎週土曜 |
@@ -149,7 +149,10 @@ Haiku 週次まとめ（`run_ai_news_haiku.sh`）は、生成前に
 - [2026年6月](./articles/haiku_monthly/2026-06.md)
 <!-- articles/haiku_monthly/ のファイルへのリンクがここに追加される -->
 
-### モデル比較（qwen3.6 vs Haiku ＋ ローカルモデル ornith / nemotron）
+### モデル比較（qwen3.6 vs Haiku ＋ ローカルモデル ornith / muse / qwen3.8）
+
+> **2026-12-23 変更:** 比較用サブモデルの nemotron-3.5-lightning を muse-glimmer-1.5 と交代（Sonnet 評価の平均が全29週で最下位＝★2.21、2位は★3.26。ローカルLLM追加検証でも下位）。
+> あわせて比較ページを「主2枚＋追加モデルを縦積み」から **全モデルを同じ2列グリッドに並べる** 形に変更し、weather_digest と揃えた。
 
 - [5/30〜6/6](./articles/compare/2026-0606.md)（Claude Sonnet 評価付き）
 - [5/23〜5/30](./articles/compare/2026-0530.md)
@@ -192,7 +195,7 @@ macOS の launchd が `scripts/run_ai_news.sh` を呼び出し、
 | 毎週土曜 09:00 JST | Ollama（qwen3.6:35b-mlx）が週次記事を自動生成・git push |
 | 毎月第1土曜 09:00 JST | 上記に加えて月次まとめも生成 |
 | 毎週土曜 10:00 JST | 比較用サブモデル（ornith-1.5:35b）が同じ週の記事を `weekly_ornith/` に生成・git push |
-| 毎週土曜 11:00 JST | 比較用サブモデル（nemotron-3.5-lightning:30b-mlx）が同じ週の記事を `weekly_nemotron/` に生成・git push |
+| 毎週土曜 11:00 JST | 比較用サブモデル（muse-glimmer-1.5）が同じ週の記事を `weekly_muse/` に生成・git push |
 | 毎週土曜 13:00 JST | Claude Haiku が同じ週の記事を別ファイルに生成 → その週に揃った全モデルの比較ページを自動作成 → Claude Sonnet が全モデルを評価 |
 
 ### 使用モデル
@@ -201,7 +204,7 @@ macOS の launchd が `scripts/run_ai_news.sh` を呼び出し、
 |---|---|---|
 | 09:00 | `qwen3.6:35b-mlx` | Ollama ローカルLLM（デフォルト） |
 | 10:00 | `ornith-1.5:35b` | Ollama ローカルLLM（比較用サブモデル） |
-| 11:00 | `nemotron-3.5-lightning:30b-mlx` | Ollama ローカルLLM（比較用サブモデル） |
+| 11:00 | `muse-glimmer-1.5` | Ollama ローカルLLM（比較用サブモデル。要 Ollama v0.40.25 以上） |
 | 13:00 | `claude-haiku-4-5-20251001` | Anthropic API（Claude Haiku） |
 | 13:00（比較評価） | `claude-sonnet-4-6` | Anthropic API（Claude Sonnet） |
 
