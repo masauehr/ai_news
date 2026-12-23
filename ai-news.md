@@ -180,7 +180,7 @@ Anthropic SDK の tool use（`client.messages.create`）を使う。
 - 最大40ターン・ループ検出・URLキャッシュ機構はOllama版と同一
 - 再試行は最大2回（Ollama版は3回）
 
-**デフォルトモデル:** `claude-haiku-4-5-20251001`（環境変数 `HAIKU_MODEL` で変更可能）
+**デフォルトモデル:** `claude-haiku-5-5`（2026-12-23〜。環境変数 `HAIKU_MODEL` で変更可能。それ以前は CLI エイリアス `haiku`＝4.5）
 
 #### 比較ページ生成（`generate_compare.py`）
 
@@ -1214,3 +1214,8 @@ weather_digest で偽情報サイト（nihonnews.jp.net）へのリンクを複�
 - **launchd**: `com.user.ai_news_nemotron` を停止して `~/Library/LaunchAgents/disabled/` へ退避、`com.user.ai_news_muse`（plist は非公開リポジトリ `local_configs/ai_news/scripts/`）を登録。旧 `articles/weekly_nemotron/`（〜12/19分）は残置。
 - **比較ページの並べ方**: 従来は「主2枚（qwen3.6 / Haiku）＋追加モデルを下に縦積み」だったが、weather_digest と同じく **全モデルを同じ2列グリッド（`compare-wrapper`）に並べる** 形に変更（`generate_compare.py` の `build_compare_block`、`_layouts/compare.html`）。
 - 過去の比較ページ（静的ファイル）は変更していない。nemotron の CSS も過去ページ用に残してある。
+
+## Haiku を claude-haiku-5-5 に変更（2026-12-23）
+- 実行スクリプトの `HAIKU_MODEL` 既定値・`haiku_agent.py` の `DEFAULT_MODEL` を `haiku`（Claude Code CLI のエイリアス＝Haiku 4.5 に解決）から `claude-haiku-5-5` に変更。比較ページ・採点プロンプト・記事先頭行の表記も 5.5 に更新。
+- 確認: `claude -p --model claude-haiku-5-5` が実際に `claude-haiku-5-5` で応答（サブスクのCLI経由で利用可）。ただし Claude Code 2.1.282 は未認識モデルの警告（stderr）を出し、コンテキスト200k想定になる。Claude Code の更新（最新 2.1.357）で解消する見込み（未実施）。
+- 注意: 比較ページの過去分・過去の採点（4.5）と文体・評価が変わる可能性。戻すときは `HAIKU_MODEL=haiku` を環境変数で指定。

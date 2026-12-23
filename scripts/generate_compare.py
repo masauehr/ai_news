@@ -181,7 +181,7 @@ def collect_models(week_file: str, year: str) -> list:
         {
             "css": "haiku",
             "badge": "⚡ Claude Haiku",
-            "model": "claude-haiku-4-5",
+            "model": "claude-haiku-5-5",
             "schedule": "土曜 13:00 生成",
             "content": strip_front_matter(haiku_path.read_text(encoding="utf-8")),
         },
