@@ -15,12 +15,12 @@ macOS の launchd からローカルLLMエージェント（Ollama + tool callin
 | 毎週土曜 09:00 | Ollama（qwen3.6:35b-mlx） | 週次 | 直近7日間の生成AIニュースを収集 → 週次記事を生成・push |
 | 月の第1土曜 09:00 | Ollama | 月次 | 週次記事に加えて月次まとめ記事も生成・push |
 | 毎週土曜 10:00 | Ollama（ornith-1.5:35b／比較用サブモデル） | 週次 | 同じ週の記事を `articles/weekly_ornith/` に生成・push（README/index更新なし） |
-| 毎週土曜 11:00 | Ollama（nemotron-3.5-lightning:30b-mlx／比較用サブモデル） | 週次 | 同じ週の記事を `articles/weekly_nemotron/` に生成・push（README/index更新なし） |
+| 毎週土曜 11:00 | Ollama（muse-glimmer-1.5／比較用サブモデル。2026-12-23に nemotron と交代） | 週次 | 同じ週の記事を `articles/weekly_muse/` に生成・push（README/index更新なし） |
 | 毎週土曜 12:00 | Ollama（qwen3.8:27b-mlx／比較用サブモデル） | 週次 | 同じ週の記事を `articles/weekly_qwen38/` に生成・push（README/index更新なし） |
 | 毎週土曜 13:00 | Claude Haiku（Anthropic API） | 週次 | 同じ週の記事を別ファイルに生成・push → その週に揃った全モデルの比較ページを自動生成 |
 | 月の第1土曜 13:00 | Claude Haiku（Anthropic API） | 月次 | Haiku版月次まとめを生成・push → 月次比較ページも自動生成 |
 
-> 比較用サブモデル（ornith / nemotron / qwen38）は `run_ai_news.sh` を `AI_NEWS_VARIANT=<key>` 付きで起動する軽量モード。
+> 比較用サブモデル（ornith / muse / qwen38。nemotron は 2026-12-23 に終了）は `run_ai_news.sh` を `AI_NEWS_VARIANT=<key>` 付きで起動する軽量モード。
 > 記事生成と push のみを行い、README.md / index.md / 一覧ページの更新・月次生成はしない。
 > モデルは https://masauehr.github.io/local_agent/ の比較で選定したローカルモデル。
 
@@ -44,7 +44,7 @@ macOS の launchd からローカルLLMエージェント（Ollama + tool callin
 |---|---|---|---|
 | `articles/weekly/YYYY-MMDD.md` | Ollama 週次記事（8〜12トピック） | Ollama（qwen3.6:35b-mlx） | 毎週土曜 09:00 |
 | `articles/weekly_ornith/YYYY-MMDD.md` | 比較用サブモデル週次記事 | Ollama（ornith-1.5:35b） | 毎週土曜 10:00 |
-| `articles/weekly_nemotron/YYYY-MMDD.md` | 比較用サブモデル週次記事 | Ollama（nemotron-3.5-lightning:30b-mlx） | 毎週土曜 11:00 |
+| `articles/weekly_muse/YYYY-MMDD.md` | 比較用サブモデル週次記事 | Ollama（muse-glimmer-1.5） | 毎週土曜 11:00（〜2026-12-19 分は `articles/weekly_nemotron/`） |
 | `articles/weekly_qwen38/YYYY-MMDD.md` | 比較用サブモデル週次記事 | Ollama（qwen3.8:27b-mlx） | 毎週土曜 12:00 |
 | `articles/haiku_weekly/YYYY-MMDD.md` | Haiku 週次記事（同じ週を別視点で生成） | Claude Haiku | 毎週土曜 13:00 |
 | `articles/compare/YYYY-MMDD.md` | その週に揃った全モデルの週次記事を並べた比較ページ（メイン2カラム＝qwen3.6 vs Haiku＋追加モデル縦積み、Sonnet評価付き） | generate_compare.py | 毎週土曜 13:00以降 |
@@ -150,7 +150,7 @@ Ollama の `/api/chat` API（tool calling 対応）を使う。
 **デフォルトモデル:** `qwen3.6:35b-mlx`（環境変数 `AI_NEWS_MODEL` で変更可能）
 
 **比較用サブモデルモード（`AI_NEWS_VARIANT`）:**
-`run_ai_news.sh` を `AI_NEWS_VARIANT=ornith`（または `nemotron` / `qwen38`）付きで起動すると:
+`run_ai_news.sh` を `AI_NEWS_VARIANT=ornith`（または `muse` / `qwen38`。旧 `nemotron` も手動再実行は可能だがモデルをOllamaから削除済み）付きで起動すると:
 - ログ: `ai_news_<variant>.log`／実行済み判定ファイル: `articles/weekly_<variant>/YYYY-MMDD.md`
 - 常に週次モード（月次判定はスキップ）
 - `local_agent.py --variant <variant>` が `VARIANT_SYSTEM_PROMPT_TMPL`（簡略版）を使う

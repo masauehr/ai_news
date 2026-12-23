@@ -206,7 +206,7 @@ macOS の launchd が `scripts/run_ai_news.sh` を呼び出し、
 | 10:00 | `ornith-1.5:35b` | Ollama ローカルLLM（比較用サブモデル） |
 | 11:00 | `muse-glimmer-1.5` | Ollama ローカルLLM（比較用サブモデル。要 Ollama v0.40.25 以上） |
 | 13:00 | `claude-haiku-5-5`（2026-12-23〜。それ以前は 4.5） | Anthropic API（Claude Haiku） |
-| 13:00（比較評価） | `claude-sonnet-4-6` | Anthropic API（Claude Sonnet） |
+| 13:00（比較評価） | `sonnet`（CLIエイリアス＝最新Sonnet。2026-12-23時点で 5.6） | Claude Code CLI（サブスク） |
 
 ```bash
 # 一時的にモデルを変更して実行
