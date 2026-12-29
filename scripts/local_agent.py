@@ -17,6 +17,7 @@ local_agent.py — Ollama tool-calling エージェントで ai_news 記事を�
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -31,7 +32,7 @@ import trafilatura
 from link_guard import format_report, is_fetch_blocked, sanitize_links
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-OLLAMA_BASE = "http://localhost:11434"
+OLLAMA_BASE = os.environ.get("OLLAMA_BASE", "http://localhost:11434")  # 変換サーバー（ollama_shim）等へ向ける場合に指定
 JST = timezone(timedelta(hours=9))
 DEFAULT_MODEL = "qwen3.6:35b-mlx"
 
@@ -430,6 +431,9 @@ def tool_update_index(
 
 def tool_git_commit_push(files: list, message: str) -> str:
     log(f"git_commit_push: {files}")
+    # 試行用: LOCAL_AGENT_NO_PUSH=1 のときは git に触れず、記事ファイルの生成だけで終える
+    if os.environ.get("LOCAL_AGENT_NO_PUSH") == "1":
+        return "git_commit_push をスキップしました（LOCAL_AGENT_NO_PUSH=1・試行用）。作業は完了です"
     try:
         for f in files:
             subprocess.run(["git", "add", f], cwd=PROJECT_DIR, check=True)
