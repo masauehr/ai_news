@@ -1237,4 +1237,5 @@ Ollama に載らない国産モデル LLM-jp-4.2 8B（Q4_K_M・公式 GGUF）を
 - **Haiku の比較**: muse が優位（muse 3点・LLM-jp 2点）。LLM-jp は「Gemini 向け暗号解読対策を Anthropic が実装」と「DeepMind の施策」で矛盾、根拠のない製品名（Gemini Live 1 など）、生成過程の注記の混入、節の重複。muse 側も古い記事を今週扱いにする点あり。
 - **所見**: LLM-jp は速いが、ツール呼び出しの手順を守れない（経済は記事をチャットに書いただけで保存ツールを呼ばず失敗）。出典のない断定、古い検索結果（夏の台風・7〜9月予報）を今週の話題として扱う、固有名詞の取り違え（Anthropic と DeepMind の混同）が目立った。**本番へ入れる根拠はなく、muse を維持**。
 - 参考: 12/25〜27 の muse 定期実行の 500 エラーは、上記「ツール結果に tool_name が無かった」修正済みの件。同じ条件で 12/30 に muse が3本とも完走した（修正の確認）。
-- 試行で生成した記事（`articles/weekly_llmjp/・articles/weekly_muse/`）は未コミットの検証用。定期実行（launchd）は登録していない。
+- 試行で生成した記事（`articles/weekly_llmjp/・articles/weekly_muse/`）は検証用で、**結果を上に記録したうえで 2026-12-30 に削除した**（コミットしていない）。定期実行（launchd）は登録していない。
+- **最終結論（12/30）**: OpenClaw の並行運用でも同じ傾向（天気 NG・経済 要注意・比較は muse 優位）だったため、LLM-jp-4.2 8B は使わない方針にし、モデルも削除した。`local_agent.py` の `OLLAMA_BASE`・`LOCAL_AGENT_NO_PUSH` は他モデルの試行用に残す。
