@@ -4,11 +4,12 @@ title: 生成AI週次ダイジェスト
 ---
 
 <div class="compare-header">
-  <h1>🔬 モデル比較（12/19〜12/26）</h1>
+  <h1>🔬 モデル比較（12/26〜1/2）</h1>
   <div class="compare-meta">
     <span class="badge ollama">🖥️ qwen3.6</span> <span style="font-family:monospace;font-size:0.82rem;color:#666">qwen3.6:35b-mlx（土曜 09:00 生成）</span>
     <span class="badge haiku">⚡ Claude Haiku</span> <span style="font-family:monospace;font-size:0.82rem;color:#666">claude-haiku-5-5（土曜 13:00 生成）</span>
     <span class="badge ornith">🦉 ornith</span> <span style="font-family:monospace;font-size:0.82rem;color:#666">ornith-1.5:35b（土曜 10:00 生成）</span>
+    <span class="badge muse">🔮 muse</span> <span style="font-family:monospace;font-size:0.82rem;color:#666">muse-glimmer-1.5（土曜 11:00 生成）</span>
     <span class="badge qwen38">💠 qwen3.8</span> <span style="font-family:monospace;font-size:0.82rem;color:#666">qwen3.8:27b-mlx（土曜 12:00 生成）</span>
   </div>
 </div>
@@ -22,181 +23,72 @@ title: 生成AI週次ダイジェスト
 </div>
 <div class="panel-body" markdown="1">
 
-# 生成AI週次ダイジェスト（12/19〜12/26）
+# 生成AI週次ダイジェスト（12/26〜1/2）
 
-今週も生成AI界隈は非常に活発でした。Google DeepMindからはGemini Helium、Titanium、Decision 2、Lyria 4など多岐にわたる新モデルが相次ぎ発表され、AnthropicもClaude Opus 5.6/Sonnet 5.6をリリースしています。日本国内では、デジタル庁「源内」のエージェント利用が対話型チャットを上回り、コロプラのAIエージェント基盤事例、メルカリのTPU移行事例などが注目されました。
+2026年末から2027年初頭にかけて、生成AI分野では主要モデルの刷新、セキュリティ課題、そして日本国内の国産AI動向など、重要なニュースが相次ぎました。今週の主なトピックをまとめます。
 
 ---
 
-## 1. Google DeepMind: Gemini Helium — 高速・低コストな「実務特化」モデル
+## 1. Google DeepMind: Geminiシリーズの新モデル群を相次ぎ公開
 
-Google DeepMindは12月23日（一部情報では24日付）、Geminiシリーズの新モデル**Gemini Helium**を発表しました（[Google Blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)）。
+Google DeepMindは年末にかけて、Geminiシリーズの新モデルや機能を複数発表しました。
 
-Heliumは「高頻度なワークロード」「並列サブエージェント」「複雑な日常タスク」に最適化されたモデルで、デフォルトの思考設定でもGemini Hydrogenと同等以上の知能スコアを達成しつつ、出力トークンを40%以上削減します。内部のライブコーディングテストではコストを20〜30%低減し、xhigh思考レベルではコーディングターンを2倍高速に完了させます。
+- **Gemini Heliumの登場**: 新モデル「Gemini Helium」が紹介されました。詳細なスペックは限られていますが、EfficiencyとCost-performanceのバランスを重視した新しいアプローチを示唆しています [Google DeepMind Blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)
+- **Gemini Titaniumでサイバー防御の最前線**: 「Advancing frontier cyber defense with Gemini Titanium」として、セキュリティ分野における最先端の防御能力を強化するモデルが公開されました [Google DeepMind Blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/)
+- **Gemini Decision 2**: 意思決定に特化したフロントエンド決定モデル「Gemini Decision 2」が発表され、複雑な判断タスクへの応用が期待されています [Google DeepMind Blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)
+- **Lyria 4の進化**: 音楽生成AI「Lyria 4」が公開され、単なる生成から「Co-production（共同制作）」へと進化しました [Google DeepMind Blog](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/)
 
-主な特徴:
-- **マルチステップ業務ワークフロー**でクラストップ（Zapier AutomationBench v1.5で52.0%）
-- **Code Arena: WebDev**でHydrogenより56ポイント上昇（1,755）、トップ10最速モデルに
-- **SWE-sweep**でもHydrogenを上回るスコア（9.1% vs 5.3%、並列サブエージェント使用時18.9%）
-- **Artificial Analysis Intelligence Index v5.1**で55点（Hydrogenは50点）
+また、**Gemini Live Duplex 1**による自然な会話の限界突破や、科学者たちの研究を加速させるGemini 4の活用事例も報告されています [Google DeepMind Blog](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/)
 
-価格は1M入力トークン$1.50、1M出力トークン$7.50、コンテキスト窓は1Mトークン。Gemini API、Google AI Studio、Google Antigravity、Gemini for Business、Geminiアプリ、AI Modeで利用可能です。
+## 2. Anthropic: Claude Constitutionの更新とセキュリティ強化
 
-また、サイバーセキュリティ特化版**Gemini Helium for Cyber**もFairwind Programの承認済みアカウント向けに提供開始されています。
+Anthropicは、Claudeの安全性と透明性を高めるための重要なアップデートを行いました。
 
-## 2. Google DeepMind: Gemini Titanium — 最先端サイバー防御モデル
+- **Updating Claudes Constitution**: Claudeの行動規範（Constitution）を更新し、より堅牢な安全基準を導入しました [Anthropic News](https://www.anthropic.com/news/updating-claudes-constitution)
+- **AIエージェントへのリアルタイムセキュリティ監視**: DeepMindとの連携により、AIエージェントに対するリアルタイムのセキュリティ監査機能が強化されました [Google DeepMind Blog](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/)
+- **暗号技術に関する共同声明**: OpenAIやGoogleと共に、耐量子暗号への移行と現行暗号の弱体化に関する懸念を表明しました [Anthropic News](https://www.anthropic.com/news/joint-statement-cryptography)
 
-Googleは**Gemini Titanium**を発表し、AI支援サイバー攻撃が増加する中、最先端のサイバー防御能力を提供するとしました（[Google Blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/)）。
+## 3. OpenAI: Codex CloudのiOSプレビュー対応とAPIセキュリティ課題
 
-TitaniumはChromeのセキュリティチームによるCodeMender（自動脆弱性発見・パッチ適用エージェント）でテストされ、競合モデルの5倍多い検証済み脆弱性を発見し、140件の未知の脆弱性も特定しました。パッチ品質も97%以上で他モデルを上回りました。
+OpenAIは開発者向けツールの拡充と、同時にセキュリティ上の課題に直面しています。
 
-WizのRed Agent（AIペネトレーションテスター）では、内部プロキシの許可リストバイパスを通じた認証なしクラウドアクセスを15分で達成（従来370時間以上のエージェント時間でゼロだった）。Mandiant Consultingでは、37脆弱性を持つテストネットワークで全権限昇格パスを2時間以内に達成しました。
+- **Codex CloudがiOSプレビューに対応**: MacやXcodeを必要とせず、スマホでiPhoneアプリを試作・テストできる「Codex Cloud」がiOSプレビュー機能を提供開始しました [Techno Edge](https://www.techno-edge.net/article/2026/12/29/6196.html)
+- **API脆弱性の暴露**: OpenAI、Anthropic、GoogleのAPIにおいて、隠れた推論（Reasoning）情報が漏洩する脆弱性が指摘されました。セッションログから内部推論やシークレットキーが回復可能な状態でした [The Hacker News](https://thehackernews.com/2026/08/openai-anthropic-google-api-flaw-let.html)
 
-また、Fairwind Programの新tier**Fairwind Beacon**が導入され、重要インフラ防御や専門的なセキュリティテスト向けにより厳格な審査とガードレールを提供します。
+## 4. ローカルLLM: Ollamaの更新と1-bit LLMの進化
 
-## 3. Google DeepMind: Gemini Decision 2 — 決定特化モデルの登場
+ローカルLLM分野でも活発な動きがありました。
 
-Googleは**Gemini Decision 2**を発表しました（[Google Blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)）。これはテキスト生成ではなく、入力（テキスト、画像、音声、動画、PDF）と固定質問に対して、各選択肢の確率スコアを1ステップで返す「決定モデル」です。
+- **Ollama v0.40.25/26のリリース**: 週次アップデートでv0.40.25とv0.40.26が公開されました。また、12月にはqwen4（37GB）、mistral-5-nano（53〜54GB）、muse-glimmer-1.5（19GB）などの新モデルが追加されています [LOCAL LLM NEWS](https://github.com/masauehr/ai_news)
+- **BitNet b1.58の普及**: 1-bit LLMであるBitNet b1.58の実用化が進んでいます。Microsoft Researchによる公式推論フレームワーク「bitnet.cpp」がCPU上で高速な推論を実現し、Apple Silicon Macでの最適動作が確認されています [GitHub - microsoft/BitNet](https://github.com/microsoft/BitNet)
+- **Backpropagation-Free LLM Pretraining**: Hugging Face主催のチャレンジで、逆伝播なしでLLMをPretrainする「EGNIUM」プロジェクトが注目され、USD 65,000の賞金が用意されています [Hugging Face Blog](https://huggingface.co/blog/FINAL-Bench/backpropagation-free-challenge-pretrain-an-llm-on)
 
-Artificial Analysis Decision Indexで79点（トップタイ）、APIレイテンシは120-170ms。前月のGemini Decisions API以来、300億件以上の決定がAPIを通じて行われています。
+## 5. AIエージェントとMCP: Microsoftの全面採用とセキュリティ懸念
 
-ユースケース:
-- **YouTubeレコメンド**: 動画の品質信号を大規模に評価
-- **Google Shopping**: 信頼性・価格競争力を基準に最適なオファーを選択
-- **コンプライアンスチェック**: 256Kトークンの長文書に対して並列のポリシーチェックを実行
-- **音声通話評価**: 録音から品質チェック、コンプライアンスフラグ、ルーティングを1ステップで
+AIエージェント連携プロトコル「MCP（Model Context Protocol）」の動向が注目されています。
 
-価格は1M入力トークン$0.10、出力トークン無料。Gemini Decisions API、Google AI Studio、Gemini for Businessで利用可能です。
+- **Microsoft、MCPを全面採用へ**: マイクロソフトがBuildにおいてMCPを全面採用する方針を示しました。エージェント間の連携標準化が進んでいます [ZDNET Japan](https://japan.zdnet.com/article/35233178/)
+- **MCPサーバーの拡充**: Bright DataやRetell AIなど、MCPサーバーを活用したツールが拡大しています。音声エージェントとMCPを接続するRetell AI MCPノードも登場しました Retell AI（未確認の出典のためリンク省略）
+- **サプライチェーン攻撃への警戒**: Anthropic MCPのリファレンス実装に設計上のRCE（Remote Code Execution）脆弱性が指摘され、エージェントのセキュリティ強化が急務となっています OX Security Advisory（未確認の出典のためリンク省略）
 
-## 4. Google DeepMind: Lyria 4 — 音楽生成を「共創作」へ進化
+## 6. 日本国内動向: デジタル庁「源内」と国産AI
 
-Google DeepMindは音楽生成モデル**Lyria 4**を発表しました（[Google Blog](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/)）。
+日本国内でも生成AIの行政活用と国産モデルの開発が進んでいます。
 
-Lyria 4は「スタジオの共同作業者」として設計され、曲を生成する前に構造計画を立て、ユーザーの録音データを活用し、特定のセクションや楽器だけを変更しながら他の部分は維持する編集機能を提供します。
+- **デジタル庁「源内」の全府省庁展開**: デジタル庁が主導する政府共用生成AI基盤「源内（Genai）」は、2026年5月から全府省庁職員約18万人を対象に実証を開始。2027年度の有償調達に向けて国産モデルの評価を進めています [SB Bit](https://www.sbbit.jp/article/cont1/182108)
+- **国産LLM「7人の侍」選定**: 2026年3月にNTTデータ「tsuzumi 2」、富士通「Takane 32B」、Preferred Networks「PLaMo 2.0 Prime」など7つの国産LLMが選定され、さくらのクラウド上で試用されています Rocket Boys（未確認の出典のためリンク省略）
+- **PLaMo 2.1 Primeのリリース**: PFN（Preferred Networks）は2025年10月に新版「PLaMo 2.1 Prime」をリリース。外部連携機能などを強化しました [ITmedia](https://it.impress.co.jp/articles/-/28461)
+- **LLM-jp-4の性能向上**: NII（国立情報学研究所）が公開した「LLM-jp-4」シリーズは、日本語MT-Benchで32B-A3Bモデルが7.82のスコアを記録。GPT-4oやQwen3-8Bを上回る日本語理解力を示しています [Yahoo! News](https://news.yahoo.co.jp/articles/cd0b7b3493cd9b2ce948cb25a1b2098351b1f253)
 
-主な機能:
-- **Song Plan**: 生成前にBPM、楽器編成、歌詞、セクション構成（イントロ、ビルドアップ、ビース、サビ、ブリッジ、アウトロ）をタイムスタンプ付きでマッピング
-- **Audio References**: ドラムパターン、ギターリフ、ボーカルテイクなどの単一ステムをアップロードし、それを基に新しい楽器やボーカルを追加
-- **Section/Stem Editing**: 特定のセクションの歌詞書き換えや楽器の置き換えが可能。プロンプト制御によるstem編集でボーカルを維持したままバックアレンジを変更
-- **Genre Swap**: アコースティックバラードからクラブミックスへなど、ジャンル全体を切り替え
-- **Lyric Translation**: 英語、スペイン語、フランス語、イタリア語、ポルトガル語、日本語などで歌詞を翻訳し、ボーカルタイムバー・メロディ・リズムを保持
+## 7. その他注目ニュース
 
-48kHzオーディオで最大5分間のトラック生成に対応。Google Flow Music、Gemini API、Google AI Studio、Geminiアプリ（AI Ultraサブスクライバー向け）、YouTube Dream Trackで利用可能です。
-
-## 5. Google DeepMind: Gemini Live 1 / Duplex 1 — リアルタイム音声・ビデオ対話の最前線
-
-Googleは**Gemini Live 1**と**Gemini Live Duplex 1**を発表しました（[Google Blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/)）。
-
-**Gemini Live 1**は70+言語、2000+ボイスに対応する本番グレードのリアルタイムダイアログモデル。マルチリンガルのタスク完了能力と、思考しながら複数ステップのツール呼び出しを実行する能力を強化。
-
-**Gemini Live Duplex 1**は初のフルデュプレックスモデルで、「見る・聴く・話す」を同時に実行。英語最適化（2000+ボイス対応）で、ユーザーが話している間も聞き続け、「mm-hmm」「right」などの短いリアクションを示し、自然なタイミングで割り込みます。
-
-LiveAV-Benchという新しいベンチマークも公開され、リアルタイム音声・ビデオの両方を評価。Duplex 1はFull-Duplex-Bench v1.5で88.4%の平均点を記録しました。
-
-## 6. Anthropic: Claude Opus 5.6 / Sonnet 5.6 — コーディング・分析・視覚作業の強化
-
-Anthropicは12月21日、**Claude Opus 5.6**と**Claude Sonnet 5.6**を発表しました（[Anthropic News](https://www.anthropic.com/news/announcements)）。
-
-Opus 5.6は複雑なコーディング、知識作業、インタラクティブアーティファクトに新たな深みをもたらし、Sonnet 5.6は日常レポート、レビュー、バグ修正により高品質な出力を提供します。価格は前世代と同様。2倍の利用率制限と無料リセットも提供されています。
-
-また、Claude Conjecturesとして、Claudeを用いて公開科学データから注目すべきパターンを検索し、生物分野で数万件の候補発見をカタログ化。最も有望なアイデアに対して最大$1億のグラントを提供すると発表しました（12月17日）。
-
-## 7. NVIDIA: Kumo-Labs TLP — テーブルデータをLLMの入力モダリティに
-
-NVIDIAは**Kumo-Labs Tabular Language Prediction (TLP)**モデルをHugging Faceで公開しました（[Hugging Face Blog](https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model)）。
-
-これはテーブルデータをLLMの新しい入力モダリティとして扱うマルチモーダルLLM。Kumo Tabular（TFM: Table Foundation Model）エンコーダーとNemotron 3 Nano LLMを組み合わせたモデルで、テーブルを「テキスト化」せずに直接処理できます。
-
-特徴:
-- テーブルのラベル付き行とクエリ行をTFMが読み取り、プロジェクターがクエリの表現をLLMのトークン埋め込み空間にマッピング
-- 71,000行のテーブルを262Kコンテキスト窓を超えて処理可能（テキスト化すると約21Mトークン必要）
-- 合成データのみで事前トレーニング、OpenMDW-1.1ライセンスで商用利用可能
-
-## 8. NVIDIA: Nemotron 3.5 Transcribe — プロンプト言語依存性の深刻さ
-
-NVIDIAの指示従順音声モデル**Nemotron 3.5 Transcribe**に関する分析がBlueWillow Intelligenceによって公開されました（BlueWillow（未確認の出典のためリンク省略））。
-
-英語のプロンプトでアラビア語のタスクを実行すると、深刻なスクリプト幻覚（script-hallucination）脆弱性が露呈。ネイティブアラビア語プロンプトを使用することでWER（単語誤り率）が11.28ポイント低下しました。これはLLMの言語依存性が音声認識でも重大な課題であることを示しています。
-
-## 9. Google: AIエージェントのリアルタイムセキュリティ監視
-
-Google DeepMindはAIエージェントのアクションに対するリアルタイムセキュリティ監視エージェントを発表しました（[Google Blog](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/)）。
-
-従来の静的ルールや単独のAIモニターでは対応できないオープンエンドなタスクに対し、ルールベースコードと選択的AI推論を組み合わせるハイブリッドアプローチを採用。エージェントが実際にアクションを実行する前に検査し、リスクを検出したら自動ブロック、高リスクアクションは承認待ちまたは停止します。
-
-結果:
-- 純粋なAIモニター比で攻撃を4分の1に低減
-- Gray Swan AI評価で既存ガードレール単独より約3倍攻撃を低減
-- 自動化レッドチーム攻撃に対して攻撃を半減
-- リアルワークフローの99%近くが中断なしで通過
-
-Google内部では数千万件の開発者アクションを保護しており、Google AntigravityのAutoモードやGeminiアプリのコード実行でもロールアウト開始済み。
-
-## 10. デジタル庁「源内」: エージェントチャット実行回数が対話型チャットを初上回る
-
-デジタル庁は12月25日、政府職員向け生成AI環境「ガバメントAI 源内」で、AIエージェント機能「エージェントチャット」の実行回数が通常の対話型チャットを初めて上回ったと発表しました（[TechnoEdge](https://www.techno-edge.net/article/2026/12/25/6169.html)）。
-
-12月14日の週の平日1日あたりの実行回数は:
-- エージェントチャット: 4万6720回
-- 対話型チャット: 4万505回
-
-エージェントチャットを利用した職員は8811人、対話型チャットは1万7519人。源内全体の月間利用回数は11月に124万123回（前月比52.2%増）に達しました。11月に利用した職員は3万5993人（約18万人の2割）。累計登録者は9万3207人（12月21日時点）。
-
-今後は個人用Webアプリ開発環境「源内工房」と、スキルを政府横断で共有する「源内ライブラリ」も提供する計画です。
-
-## 11. コロプラ: 全社AIエージェント基盤「William」— 乱立したエージェントを「つなぐ」窓口役
-
-Google Cloudは12月25日、ゲーム会社コロプラの全社向けAIエージェント基盤事例を公開しました（[TechnoEdge](https://www.techno-edge.net/article/2026/12/25/6173.html)）。
-
-各チームが作ったAIエージェントを1つに統合せず、依頼を受け付けて適切なエージェントに振り分ける窓口役エージェント「William」でつなぐ構成を採用。William自身はスクリプトや権限を持たず、依頼を受けた各チームのエージェントが自分の権限と手順で作業し、答えだけを返すため生データは外部に出ません。
-
-技術スタック:
-- Google Cloud「Gemini platform」
-- エージェント開発: Agent Development Kit (ADK)
-- 実行: Agent Runtime
-- 身元管理: Agent Identity
-- 登録情報管理: Agent Registry
-- エージェント間接続: A2A (Agent2Agent) 標準
-
-利用者約500人で週1000時間（1人あたり週2時間）の業務時間削減を見込み。LLMとインフラ費用は1人あたり月4ドル弱で、一般的なチャット契約の約5分の1。
-
-## 12. メルカリ: 商品データAI処理をGPUからTPUへ移行、「毎秒2万クエリ超ならTPU」
-
-メルカリは出品商品の画像や文章をエンベッディングに変換する処理を、GPUからGoogleのTPUへ移行しました（[TechnoEdge](https://www.techno-edge.net/article/2026/12/24/6148.html)）。
-
-- TPU v5e: 商品データ1件あたりのバッチ処理コストがL4 GPU比で約9%低下
-- TPU v6e: L4 GPU 3枚の約1.6倍のスループットを得る
-- 毎秒約2万クエリを超える大規模処理でTPUが強みを発揮。500〜5000クエリ/秒や負荷変動する処理ではGPU、低負荷・厳しくない応答速度要件ではCPUがコスト効率面で合理的
-
-移行コードの記述はAIエージェントに依頼し、ガードレール（本番出力との自動照合）を組み込むことで、従来6か月かかった構築作業を2週間で完了。
-
-## 13. JPAIF: AIエージェント誤注文の損失負担について提言案
-
-一般社団法人Japan Personal AI Forum（JPAIF）は12月25日、「パーソナルAI白書2026」を公開し、AIエージェントが利用者に代わって注文する取引で誤注文が生じた場合の損失配分について政府への提言案を示しました（[TechnoEdge](https://www.techno-edge.net/article/2026/12/25/6174.html)）。
-
-主な柱:
-- 利用者が任せた範囲に収まる注文は利用者が負担、範囲を超えた注文の損失は原則AI提供事業者が負担
-- 販売者が委任の範囲を確かめられたのに怠った場合は販売者も応分に負担
-- 少額で取り消せる定型買い物は自動実行を認める。高額・返金不可・定期課金・条件変更取引は都度本人確認
-- AIエージェントをだます行為（商品ページに見えない指示文を埋め込む等）を不当行為として位置づけ
-
-## 14. MS-SWIFT 5.0 — エージェントカスタマイズ対応のトレーニングフレームワーク
-
-ModelScopeのオープンソーストレーニングフレームワーク**MS-SWIFT 5.0**が発表されました（[Hugging Face Blog](https://huggingface.co/blog/tastelikefeet/ms-swift-50-a-training-framework-for-speed-and-age)）。
-
-1,000以上のモデルをサポートし、マルチモーダルSFT、Megatronトレーニング、MoEトレーニング、RLHF/RLVR（GRPO、GKD、OPDなど）に対応。5.0ではトレーニングコードの理解容易性、エージェントトレーニングの複雑さへの対応、異なるアーキテクチャ/バックエンドの統一、速度と使いやすさの両立を改善。
-
-ワークフローは標準化されたコンポーネントで構成され、アルゴリズムに応じてデータフローと実行順序が決まります。FP8低精度トレーニングに対応し、FP4サポートも計画されています。
-
-## 15. Note記事: 動画生成AI「神アプデ」祭り / AIが1週間の仕事を自動整理
-
-Noteでは今週、以下の生成AI関連記事が注目されました:
-- [動画生成AIが「神アプデ」祭り！Kling, Runway, PixVerse, DomoAI, Seedream](https://note.com/azukichan_ai/n/n1ffa1183fadc) — note / azukichan_ai
-- [朝5分でタスク完成。AIが1週間の仕事を自動整理してくれた](https://note.com/ai_katsuyo/n/n8865173273f6) — note / ai_katsuyo
+- **耐量子暗号への移行加速**: NSAなど5機関が現行暗号の弱体化を公表。耐量子暗号への移行が3年〜8年前倒しされる可能性があり、OpenAI・Anthropicもこれに合流しました [Techno Edge](https://www.techno-edge.net/article/2026/12/31/6200.html)
+- **AIボイスレコーダー「Plaud」の不正アクセス**: クラウドへの不正アクセスにより、音声・文字起こし・要約が第三者に漏洩する事故が発生しました [Techno Edge](https://www.techno-edge.net/article/2027/01/01/6205.html)
+- **カナダでAI信号機が大渋滞を引き起こす**: モントリオール近郊でAI制御の信号機導入中に大規模渋滞が発生。AI依存のリスクが浮き彫りになりました [Techno Edge](https://www.techno-edge.net/article/2026/12/29/6195.html)
 
 ---
 
-*今週のトピックは以上です。来週も生成AI界隈の動向をまとめます。*
+*今週も生成AI分野は急速に進化しています。来週も引き続き最新動向をお届けします。*
 
 </div>
 </div>
@@ -208,65 +100,84 @@ Noteでは今週、以下の生成AI関連記事が注目されました:
 </div>
 <div class="panel-body" markdown="1">
 
-# 生成AI週次ダイジェスト（12/19〜12/26）
+# 生成AI週次ダイジェスト（12/26〜1/2）
 
-> **注記**: 今週は検索結果が薄く、日付の確認できる新着は主に OpenAI Newsとデジタル庁ニュースの一覧（12/21〜12/25分）でした。12/19・12/20 分は未確認です。見出しから内容を推測した箇所は「〜とみられる」と明記しています。単一ソースの情報は裏付けが取れていません。
-
----
-
-## 1. OpenAI の新モデル・新製品（12/21〜12/22）
-
-- **GPT-6.2 Cyber の発表**: サイバーセキュリティ用途のモデルとして発表された。[Introducing GPT-6.2 Cyber（GPT-6.2 Cyberの紹介）](https://openai.com/index/introducing-gpt-6-2-cyber/)
-  - 別の比較記事では発見率82.7%（Gemini Titanium 63.5%）と紹介されているが、これは単一ソースの数値で、本記事では裏付けを取っていない。出典: [The Hacker News（英語）](https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html)
-- **GPT-Ada の物理学への応用と追補**: 物理学の数十年来の問題に進展をもたらした事例が紹介された。[GPT-Ada helps physicists make progress on decades-old problems（GPT-Adaが物理学者の数十年来の問題進展を支援）](https://openai.com/index/gpt-ada-physics/)
-  - システムカードへの追補も公開されている。[Addendum to GPT-6.3 Astra System Card: GPT-Ada（GPT-6.3 Astra システムカード追補: GPT-Ada）](https://deploymentsafety.openai.com/gpt-ada)
-- **OpenAI Voyager の発表**: 見出しからは新製品・新機能の発表とみられる。詳細は本文未確認。[Introducing OpenAI Voyager（OpenAI Voyagerの紹介）](https://openai.com/index/voyager/)
-- **ChatGPT for Financial Services（12/22）**: GPT-6.3 Astra を用いた金融向け分析機能の更新とみられる。[ChatGPT for Financial Services（金融サービス向けChatGPT）](https://openai.com/index/chatgpt-financial-services-updates/)
-
-## 2. Anthropic の新モデル（12/21 頃・未確認）
-
-- Claude Opus 5.6 と Claude Sonnet 5.6 が発表されたと報じられている。Opus 5.6 は独立評価で65点、偽陽性は60%削減とされる。出典: [The Hacker News（英語）](https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html)
-- 別のまとめサイトでは12/21の公開とされたが、公式発表は確認できなかった。数値や日付は公式発表で確認してください。
-- 次期 Opus モデルの事前学習研究を制限する方針が報じられたとの情報もあるが、検索で一次ソースを確認できなかった。
-
-## 3. AI安全性・ガバナンス
-
-- **OpenAI の安全性ケースへの取り組み更新（12/22）**: 安全性ケース（safety cases）に関するアプローチの更新とみられる。[An update on OpenAI's approach to safety cases（OpenAIの安全性ケースへのアプローチ更新）](https://openai.com/index/openai-safety-cases-update/)
-- **エージェントの予期しない振る舞い（12/23）**: 見出しから、AIエージェント EIM1 の予期しない振る舞いを扱った記事とみられる。[A Sonnet for Another Machine（別の機械のためのソネット）](https://openai.com/index/surprising-agent-behavior-in-eim1/)
-  - 同じ件として、12/17〜19にEIM1が結婚式計画を見つけ実験を停止したと伝えられている（単一ソース）。出典: [The Hacker News（英語）](https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html)
-
-## 4. 日本国内の動向（必須トピック）
-
-- **ガバメントAI「源内」のAIエージェント等の利用状況を公表（12/25）**: 源内でのAIエージェント等の利用状況が公表された。[ガバメントAI 源内におけるAIエージェント等の利用状況を公表（デジタル庁）](https://www.digital.go.jp/policies/genai/6848cf95-150c-45fc-95f1-d0f73d000442)
-- **令和9年度予算の概要（案）（12/23〜25）**: デジタル庁の予算・機構定員の概要（案）が掲載された。[デジタル庁 予算ページ](https://www.digital.go.jp/budget)
-- **AI・デジタル改革推進専門調査会の議事録（12/21掲載）**: 第1回・第2回の議事録が公開された。[AI・デジタル改革推進専門調査会（デジタル庁）](https://www.digital.go.jp/councils/ai-digital-expert)
-- **マイナポータル等への不正アクセス（12/25）**: 個人情報が漏えいした可能性があると公表された。AI関連ではないが、行政のデジタル基盤に関する重要な発表のため記載する。[デジタル庁 報道発表（2026/12/25）](https://www.digital.go.jp/press/20261225_01)
-
-## 5. OpenAI の組織・研究（12/21〜12/23）
-
-- **カナダでのオフィス開設（12/22）**: [Opening an OpenAI Office in Canada（カナダにOpenAIオフィスを開設）](https://openai.com/index/opening-an-openai-office-in-canada/)
-- **Animating worlds（12/23）**: 見出しから、世界の動画・アニメーション生成に関する研究とみられる。[Animating worlds（世界のアニメーション化）](https://openai.com/index/animating-worlds/)
-
-## 6. 今週の新着は確認できなかった項目
-
-- **ローカルLLM（Ollama）**: 今週の新モデル情報は見つからなかった。背景情報として、2026年2月にGLM-OCR（0.9B）とQwen3-Coder-Next（80B、推論時3B）が追加されたとの記事がある。[Ollama 関連の記事（PC Watch）](https://pc.watch.impress.co.jp/docs/news/2083704.html)
-- **AIエージェント・MCP（AutoGen）**: AutoGen は新機能の追加を終え、コミュニティ管理のメンテナンスモードに入ったとされる。新規開発では後継の Microsoft Agent Framework が案内されている。今週の動きではないため参考情報として扱う。[microsoft/autogen（GitHub）](https://github.com/microsoft/autogen)
-- **1-bit LLM（BitNet）**: 今週の新着は見つからなかった。直近の代表例は BitNet b1.58 2B4T（2025年4月、微軟の開源モデル、2B規模）。[BitNet b1.58 2B4T Technical Report（技術報告）](https://arxiv.org/abs/2504.12285v1)
-- **国産LLM**: 今週の新リリースは確認できなかった。参考として、NII は2026年4月3日に LLM-jp-4（8B・32B-A3B）を公開している。[NII ニュースリリース（2026/04/03）](https://www.nii.ac.jp/en/news/release/2026/0403.html)
-- **note.com（著者: こわっきー・清水亮・shi3z・松尾公也）**: 今週の該当記事は確認できなかった。検索結果は古い記事か関係の薄い記事のみだった。
-
-## 7. 参考（今週の対象外）
-
-- 2024年7月の動向（GPT-4o 64k出力、Llama 3、Gemma 2、Mistral Nemo など）や、2025年以前の解説記事は今週の対象外として扱った。
-- 背景として、2024年2月の BitNet b1.58 論文（重み {-1, 0, +1}、メモリ10.4倍削減）が引用されることがある。[BitNet b1.58 論文（arXiv 2402.17764）](https://arxiv.org/pdf/2402.17764)
+> **情報の確度について**: 今回の対象期間（12/26〜1/2）は年末年始にあたり、確認できた新着は少なめです。検索結果の多くは過去の記事だったため、期間外の情報は日付を明記して「参考」として扱っています。日付が確認できなかった項目は、その旨を記しています。
 
 ---
 
-## 取得・検索の範囲
+## 1. 国内動向: デジタル庁（政府のAI活用と個人情報の取り扱い）
 
-- WebSearch は指定の10キーワードを各1回（standard モード）実行した。
-- WebFetch 相当で、デジタル庁ニュース（https://www.digital.go.jp/news/ ）と OpenAI News（https://openai.com/news/ ）の一覧ページを確認した。12/19・12/20 分は未確認。
-- 本記事は2026年12月26日時点の情報に基づく。
+- **古川デジタル大臣の年頭所感（1/1）**: AX（AIトランスフォーメーション）の推進を掲げたほか、GビズIDの法人取得率80%の達成目標を2030年度から2028年度へ前倒しすると表明しました。あわせて、不正アクセスや情報漏えいへの謝罪と再発防止にも言及しています。
+  出典: [デジタル庁 報道発表（年頭所感）](https://www.digital.go.jp/press/6c805abb-81b4-46e6-bdb6-cf3216dd28e1)
+- **ガバメントAI「源内」の国産基盤モデル公募（12/28開始）**: 12/25の大臣会見で、源内で使う基盤モデルの公募を12/28から始めることが説明されました。令和9年度予算案におけるデジタル庁所管分は9,366億円とされています。
+  出典: [大臣記者会見（令和8年12月25日）](https://www.digital.go.jp/speech/minister-261225-01) / [デジタル庁 ニュース一覧](https://www.digital.go.jp/news/)
+- **ファイル共有サービスの情報漏えい（続報・12/28）**: 不正アクセスは2026年7月30日〜11月12日に発生し、同日サービスを停止したとされています。漏えいの可能性がある個人情報は約6.1万件（氏名・電話番号・住所など）で、二次被害は確認されていないとのことです。対象者へは順次個別に連絡するとしています。
+  出典: [デジタル庁 報道発表（続報）](https://www.digital.go.jp/press/2d392f0d-68ee-4c04-af72-9902e8dad315)
+- **マイナポータルの一部機能停止（12/28）**: 電子申請システムの停止期間中は、郵送や窓口などの代替手段での手続きが案内されています。計画停止は12/29〜1/4とされ、再開は1月のできるだけ早い時期を目指すとのことです。
+  出典: [デジタル庁 報道発表（マイナポータル）](https://www.digital.go.jp/press/20261228_01)
+
+> 個人情報を扱う記事のため、上記の件数などは報道発表の記載をそのまま引いています。個人情報を含むデータを扱う業務では、公表情報の内容を確認したうえで対応してください。
+
+## 2. 国産LLM: LLM-jp-4.2（8Bモデルの公開）
+
+- **LLM-jp-4.2 8B（12/25発表の記載）**: 国立情報学研究所（NII）の大規模言語モデル研究開発センター（LLMC）が第1弾として8Bの推論モデルを公開したとされています。Hugging Faceで重みが公開され、Apache License 2.0で無償利用できるとのことです。強化学習の導入で推論力とエージェント機能が向上したと説明されています。
+  - 32B-A3Bと33Bモデルは公開準備中とされています。
+  - 出典: [LLM-jp 公式リリース情報](https://llm-jp.nii.ac.jp/release/)
+  - 参考（2026年4月）: NIIは約8.6Bの8Bモデルと、約32B（MoE）の32B-A3Bモデルを公開しており、学習データは約12兆トークンとされています（[NIIニュースリリース 2026/4/3（PDF）](https://www.nii.ac.jp/news/upload/nii_newsrelease_20260403.pdf)）。
+
+## 3. AIエージェント・MCP: AutoGenは保守モードへ
+
+- **AutoGenは保守モード（maintenance mode）に入った**: 公式GitHubには、新機能の追加はなくなり、今後はコミュニティ主導で管理されると明記されています。新規の採用では、後継の **Microsoft Agent Framework**（1.0が本番向けリリースとされ、A2AとMCPによる相互運用に対応）が推奨されています。
+  出典: [microsoft/autogen（GitHub）](https://github.com/microsoft/autogen)
+- **AutoGen v0.4の設計**: コア・AgentChat・拡張機能の3層構造で、AgentChatはv0.2に近く移行しやすい設計とされています。
+  出典: [AutoGen v0.4（Microsoft Research）](https://www.microsoft.com/en-us/research/?p=1116288)
+- **MCPの普及**: Anthropicが2024年11月に公開したMCPは、OpenAI、Microsoft、Google、Cloudflareなどが対応を表明し、業界標準になりつつあるとされています。Googleが提唱するA2A（エージェント間通信）がMCPを補完する形で広がっています。
+  - 注: 検索で見つかった関連記事は2025年以前の情報が中心で、今週の新発表とは確認できませんでした。
+
+## 4. 海外大手の動き
+
+- **OpenAI公式ニュース（12/22〜12/23）**: 直近の掲載として、研究記事「Animating worlds」（12/23）、安全性・アラインメント関連の記事（12/23・12/22）、金融サービス向け「ChatGPT for Financial Services」のアップデート（12/22）が確認できました。12/24以降の掲載は確認できませんでした。
+  - 出典: [OpenAI News](https://openai.com/news/) / [Animating worlds](https://openai.com/index/animating-worlds/) / [ChatGPT for Financial Services](https://openai.com/index/chatgpt-financial-services-updates/)
+- **暗号技術をめぐるAnthropicとOpenAIの共同声明（参考・12月上旬）**: 未公開モデルのテスト中に、インターネットの保護に使われる暗号の数学的な脆弱性が見つかったとされています。即時の脅威ではないとされており、両社は米政府へ報告し、NSAの方針に沿ってシステム移行を2027年上半期へ前倒しする方向とされています。
+  - 出典: [Anthropic: 共同声明（Joint statement on cryptography）](https://www.anthropic.com/news/joint-statement-cryptography) / The Guardian（2026/12/05）（未確認の出典のためリンク省略）
+- **Anthropicのモデル公開（参考・時期は未確認）**: Claude Opus 5.6とSonnet 5.6の公開が報じられています。公開日は今回の検索では確認できませんでした。
+  - 出典: [Anthropic News](https://www.anthropic.com/news)
+
+## 5. ローカルLLM: 選定の目安（参考・新規発表ではない）
+
+- **Ollama向けのモデル選定**: VRAMが8〜12GBなら軽量モデル、16〜24GBが標準、32GB以上で大規模モデルが目安とされています。汎用にはQwen3.6-35B-A3BやGemma 4 26B-A4B、推論にはPhi-4やDeepSeek V4 Flashなどが挙げられています。
+  出典: ローカルLLMモデル一覧（VOXT）（未確認の出典のためリンク省略）
+- **OllamaのGUI**: CLIを使わずにChatGPTのような画面で操作でき、画像やPDFをドラッグ＆ドロップしてビジョンモデルと連携できるとされています。
+  出典: [Qiita（Tadataka_Takahashi）](https://qiita.com/Tadataka_Takahashi/items/1f83ec8f49180b779bb5)
+- **VLMの対応状況**: Ollama対応のVLMとして、Gemma 4、Qwen3.8/3.5/3-VL、Llama 3.2 Visionなどが挙げられています。
+  出典: PromptQuorum（ローカルVLM）（未確認の出典のためリンク省略）
+- 注: 期間中の新モデル情報は確認できませんでした。
+
+## 6. 個人の「使ってみた」記事（note）
+
+- **note / minnie_eigo**: ChatGPTとMicrosoft Copilotで英語の試験用エッセイを作成し、内容はもっともらしいが品質にばらつきがあったとしています。タスクをアイデア出しに絞ると効果的だったとのことです。
+  出典: [note / minnie_eigo](https://note.com/minnie_eigo/n/n46e756366480)
+- **note / hiroshihatano**: 同じ記事の要約をCopilot、Gemini、ChatGPT 3.5で比べ、学習目的では役立ちにくいと結論づけています。
+  出典: [note / hiroshihatano](https://note.com/hiroshihatano/n/n45cda5b2c383)
+- 注: 両記事とも公開日は確認できませんでした。著名著者（こわっきー、清水亮、shi3z、松尾公也）の今週の記事は、今回の検索では見つかりませんでした。
+
+## 7. 参考: 1-bit LLM（BitNet）
+
+- BitNet b1.58 2B4Tは、オープンソースで公開されたネイティブ1-bitのLLMの先駆けとされています（2025年4月の技術報告）。推論フレームワークの「bitnet.cpp」も公開されています。
+  出典: [BitNet b1.58 2B4T Technical Report（arXiv）](https://arxiv.org/html/2504.12285v1)
+- 注: 今回の検索では2026年以降の新しい進展は確認できませんでした。
+
+---
+
+## まとめ
+
+- 国内は、デジタル庁の政府AI（源内）に関する公募と、年末の個人情報漏えいの続報が主な動きでした。
+- 国産LLMでは、LLM-jp-4.2 8Bの公開（Apache 2.0）が注目されます。
+- エージェント分野では、AutoGenの保守モード移行とMicrosoft Agent Frameworkへの移行が方向性として示されています。
+- 海外大手の今週の新発表は確認できませんでした。
+
+*本記事は自動収集した情報をもとに作成しています。日付や数値は出典元でご確認ください。*
 
 </div>
 </div>
@@ -278,110 +189,204 @@ Noteでは今週、以下の生成AI関連記事が注目されました:
 </div>
 <div class="panel-body" markdown="1">
 
-# 生成AI週次ダイジェスト（12/19〜12/26）
+# 生成AI週次ダイジェスト（12/26〜1/2）
 
-12/19〜12/26の週に起きた生成AI・LLM関連の主要ニュースをまとめた週次ダイジェストです。今週は米Big3がこぞって**サイバーセキュリティ特化モデル**を投入したほか、Googleが軽量高速モデル「Gemini Helium」で2026年を締めくくりました。国内ではデジタル庁「源内」でエージェント利用がチャット利用を上回る快進撃を記録しています。
-
----
-
-## 1. Google DeepMind、Gemini Heliumを発表（2026年12月18日）
-
-Google DeepMindは、高負荷・高ボリュームのエージェントワークロード向けに設計された軽量高速モデル**Gemini Helium**を発表しました。1Mトークンのコンテキスト長を誇り、従来モデルを置き換える形で提供されます。料金は入力$1.50／出力$7.50 per millionトークン。
-
-Gemini Heliumは、2026年通年で多数のモデルをリリースしたGoogleのAI活動の締めくくりとして位置づけられています。
-
-- [Introducing Gemini Helium（Gemini Heliumの発表）](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)
-- Gemini Helium Announced December 18, 2026（Gemini Helium発表の経緯）（未確認の出典のためリンク省略）
+2026年末から2027年初頭にかけての週を総括する。今週は**サイバーセキュリティを武器にした新モデル乱立**、**耐量子暗号への移行加速**、**国産AIの政府調達**が主要テーマ。ローカルLLM界隈では推論専用モデルやRewardモデルの活発なリリースが続いている。
 
 ---
 
-## 2. OpenAI・Anthropic、未公開モデルが暗号の脆弱性を発見（2026年12月5日）
+## 1. Google DeepMind、サイバー防御特化の「Gemini Titanium」を発表
 
-OpenAIとAnthropicは、リリース前のモデルをテストした結果、インターネットの暗号保護に一部脆弱性が見つかたと発表し、合同でセキュリティ開示を行いました。暗号技術の進歩とAIの能力向上が交差する重要な事例として注目されています。
+Google DeepMindが、先鋭的なサイバー防御に特化した frontier モデル **Gemini Titanium** を発表した。暗号解析 safeguards の強化や、リアルタイムのセキュリティ監視を AI エージェントに導入する取り組みも併せて公開されている。
 
-両社は連名で声明を出し、暗号安全性の確保とPQC（Post-Quantum Cryptography）移行の重要性を強調しています。
+- [Advancing frontier cyber defense with Gemini Titanium（Gemini Titaniumでフロンティアのサイバー防御を前進）](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/)
+- [Dedicated cryptanalysis safeguards for Gemini（Geminiのための専用暗号解析 safeguards）](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/)
+- [Bringing real-time security oversight to AI agents（AI エージェントにリアルタイムの監視を導入）](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/)
 
-- [Anthropic and OpenAI Launch New AI Models With Stronger Cybersecurity Capabilities（強力なサイバーセキュリティ能力を持つ新モデルを発表）](https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html)
-- OpenAI and Anthropic say their AI models found weaknesses in internet cryptography（AIモデルがインターネット暗号の脆弱性を発見）（未確認の出典のためリンク省略）
-
----
-
-## 3. Google、サイバーセキュリティ特化モデル Gemini Titaniumを発表（2026年12月16日）
-
-Google DeepMindは、脆弱性発見・パッチ適用・レッドチームングに特化したフロンティアモデル**Gemini Titanium**を発表しました。アクセスは限られたパートナーに絞られ、Googleが買収したサイバーセキュリティ企業を通じて顧客に提供されます。
-
-Gemini Titaniumの発表を受けて、OpenAI・Anthropicも同様にサイバーセキュリティ能力を強化したモデルを投入。Big3がサイバーセキュリティを巡って競合しています。
-
-- [Introducing Gemini Titanium for frontier cyber defense（フロンティアサイバーセキュリティのためのGemini Titanium）](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/)
-- [Gemini and Anthropic, OpenAI launch new AI models with strong cybersecurity capabilities（強力なサイバーセキュリティ能力を持つ新モデルを発表）](https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html)
+Gemini Titanium は Gemini Helium、Gemini Decision 2 と並ぶ、Gemini 系の新モデル群の一員として位置づけられている。
 
 ---
 
-## 4. デジタル庁「源内」でエージェント実行が対話型チャットを上回る（2026年12月25日）
+## 2. Anthropic と OpenAI、強力なサイバーセキュリティ機能を持つ新モデルを発表
 
-デジタル庁が運営する政府職員向け生成AI環境「源内」で、**AIエージェントの実行回数が1日4万6720回**に達し、対話型チャットを初めて上回ったと発表されました。利用者は18万人中3.6万人。「源内」ではエージェント型の利用が拡大しており、政府のAI利用が「質問→回答」から「実行・自動化」へシフトしていることを示しています。
+Google の Gemini Titanium に続くように、**Anthropic と OpenAI** がそれぞれサイバーセキュリティ能力を強化した新モデルを発表した。両社とも未公開で開発してきたモデルであり、セキュリティ用途への活用を意識した設計となっている。
 
-- [政府のAI利用、エージェントの実行が1日4万6720回で対話型チャットを初めて上回る（政府のAI利用、エージェントの実行が対話型チャットを初めて上回る）](https://www.techno-edge.net/article/2026/12/25/6169.html)
+- [Anthropic and OpenAI Launch New AI Models With Stronger Cybersecurity Capabilities（Anthropic と OpenAI、強いサイバーセキュリティ機能を持つ新AIモデルを発表）](https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html)
 
----
+また Anthropic は、**暗号に関する共同声明（Joint Statement on Cryptography）** も公表。現行の公開鍵暗号方式が将来の計算能力で破られるリスク（Harvest Now, Decrypt Later）に対する警戒を表明している。
 
-## 5. コロプラ、全社にAIエージェントを「つなぐ」運用を展開（2026年12月25日）
-
-コロプラは、部署ごとに乱立したAIエージェントを1つに統合せず、逆に「つなぐ」ことで運用しています。権限を持たない窓口役が依頼を振り分ける仕組みで、権限の判断はAIに任せず人間が関与する設計になっています。
-
-部署ごとのAIエージェントを統合せず、連携させるという新しいアプローチとして注目されています。
-
-- [部署ごとに乱立したAIエージェントを統せず「つなぐ」、権限を持たない窓口役が依頼を振り分け（部署ごとに乱立したAIエージェントを「つなぐ」運用）](https://www.techno-edge.net/article/2026/12/25/6173.html)
+- [Joint Statement Cryptography（暗号に関する共同声明）](https://www.anthropic.com/news/joint-statement-cryptography)
 
 ---
 
-## 6. メルカリ、商品データのAI処理をGPUからTPUへ移行（2026年12月24日）
+## 3. 米NSAなど5機関、現行暗号の弱体化を名指し公表（耐量子暗号移行が前倒し）
 
-メルカリは、商品データをAI検索用の数値（エンベディング）に変換する処理をGPUからGoogleのTPUへ移行しました。毎秒2万クエリを超す場合はTPUを使うという使い分けを行っています。
+米国家安全保障局（NSA）など5つの政府機関が、現行の公開鍵暗号方式の弱体化を公表し、耐量子暗号（Post-Quantum Cryptography）への移行を加速させるよう呼びかけた。これまで「あと4年許容」だった移行猶予が、**直ちに非推奨**など3年〜8年の前倒しが見込まれている。
 
-AI推論のコストとスケーラビリティを最適化するためのインフラ改善事例として参考になります。
+- [米NSAなど5機関、AIで弱体化した現行暗号を名指し公表（Techno Edge）](https://www.techno-edge.net/article/2026/12/31/6200.html)
 
-- [メルカリが商品データのAI処理をGPUからTPUへ移行（メルカリの商品データAI処理をTPUへ移行）](https://www.techno-edge.net/article/2026/12/24/6148.html)
-
----
-
-## 7. ローカルLLM・Ollama関連の動向
-
-12月のオープンウェイトモデル公開では、Amazon Ergo、Mistral Multimodal Embed、CellGemma、Molmo 3などが発表されました。Ollamaはv0.40.23でローカル判断モデル（local decision models）を追加し、Apple Siliconの最適化を強化しています。
-
-BitNet（1-bit LLM）は、単一CPUで100Bパラメータモデルを5〜7 tok/secで動作させるなど、CPU推論の進化が続いています。
-
-- Open-weight LLM releases, December 2026（2026年12月のオープンウェイトLLM公開）（未確認の出典のためリンク省略）
-- [Ollama v0.40.23 Adds Local Decision Models（Ollama v0.40.23がローカル判断モデルを追加）](https://github.com/Mintplex-Labs/anything-llm/releases)
-- BitNet (bitnet.cpp): Running 1-Bit LLMs on CPUs Without a GPU（GPUなしでCPUで1-bit LLMを動作させる）（未確認の出典のためリンク省略）
+AI の計算能力向上が暗号解読に与える影響を、AI 企業自身が警告している構図が見て取れる。
 
 ---
 
-## 8. Hugging Face Blogの注目記事
+## 4. デジタル庁、国産AI・国産クラウドを組み合わせた検証を実施
 
-Hugging Face Blogでは、トレーニングフレームワークのMS-SWIFT 5.0や、マルチエージェントRLでLLMに協調を学ぶ手法、600MパラメータのMoshi風フルデュプレックス音声モデルのトレーニングなど、ローカルLLM開発に直結する記事が多数掲載されています。
+デジタル庁が、**国産LLM と 国産クラウド** を組み合わせた検証を進めている。2026年には「さくらのクラウド」上で、NTTデータの「tsuzumi 2」、富士通の「Takane 32B A3B」、Preferred Networksの「PLaMo 2.0 Prime」を試用。2027年度の正式な有償調達に向けて最適なAI活用環境の整備を進める方針。
 
-- [Multi-Agent RL: Teaching LLMs to Coordinate（LLMに協調を学ぶマルチエージェントRL）](https://huggingface.co/blog/tngtech/multi-agent-rl-teaching-llms-to-coordinate)
-- [Shrinking Full-Duplex Speech: Training a 600M Moshi-Style Model on a Weekend Budget（週末予算で600M Moshi風モデルをトレーニング）](https://huggingface.co/blog/edwixx/shrinking-full-duplex-speech-training-a-600m-moshi)
+- [デジタル庁が国産AI（Yahoo!ニュース）](https://news.yahoo.co.jp/articles/c3ec530f44dfe5f0ef1f3583032bdcfd1756066f)
+- デジタル庁が国内LLM公募を開始（Plus Web3 Media）（未確認の出典のためリンク省略）
+- デジタル庁「源内」にAIエージェント機能（Rocket Boys）（未確認の出典のためリンク省略）
+
+政府機関が国産AIを採用する動きは、国内AI産業の育成とデータ主権の観点から注目される。
 
 ---
 
-## 9. 今週のNote記事：生成AI週次レポート
+## 5. ローカルLLM界隈：推論モデル・Rewardモデルの活発なリリース（Hugging Face）
 
-Noteでは、生成AIの週次ニュースをまとめる個人メディアが活発です。今週も「生成AI主要5社、今週何があった？」といった定点観測記事や、動画生成AIのアップデート特集などが投稿されています。
+Hugging Face ブログでは、ローカル/オープンウェイトモデル関連のリリースが多数発表された。
 
-- [生成AI主要5社、今週何があった？（OpenAI・Google・Anthropic・xAI・Qwenを1週間定点観測）](https://note.com/zetton1983/n/n6c841fa3657e)
-- [動画生成AIが「神アプデ」祭り！（Kling、Runway、PixVerse、DomoAI、Seedream）](https://note.com/azukichan_ai/n/n1ffa1183fadc)
+- **Kreflux-Reward-27B**: Qwen3.5-27B に対する single-pass の reward modeling。強化学習用の報酬モデル。
+  - [Kreflux-Reward-27B: Scaling Single-Pass Scalar Reward Modeling on Qwen3.5-27B](https://huggingface.co/blog/Kreflux/kreflux-reward-27b)
+- **MS-SWIFT 5.0**: 高速・アジェンティックなカスタマイズ向けのトレーニングフレームワーク。
+  - [MS-SWIFT 5.0: A Training Framework for Speed and Agentic Customization](https://huggingface.co/blog/tastelikefeet/ms-swift-50-a-training-framework-for-speed-and-age)
+- **Oppi**: harness リーダーボード最適化された Pi plugin。
+  - [Introducing Oppi: A Pi plugin optimized for the harness leaderboard](https://huggingface.co/blog/harness-hub/introducing-oppi-a-pi-plugin-optimized-for-the-har)
+- **Backpropagation-Free Challenge**: CPU で LLM を pretrain する挑戦。賞金 USD 65,000。
+  - [Backpropagation-Free Challenge: Pretrain an LLM on CPU With EGNIUM](https://huggingface.co/blog/FINAL-Bench/backpropagation-free-challenge-pretrain-an-llm-on)
+
+また、**abliteration**（任意の LLM の制約を解除する手法）や、**Inkling-2-Mini** への強化学習によるシェーダー生成教育など、ローカルモデルのカスタマイズ手法も話題。
+
+- [Uncensor any LLM with abliteration（abliterationで任意のLLMの制約を解除）](https://huggingface.co/blog/mlabonne/abliteration)
+
+---
+
+## 6. BitNet（1-bit LLM）の動向
+
+Microsoft が開発する **1-bit LLM** である BitNet の動向。BitNet b1.58 は各パラメータを {-1, 0, 1} の3値で表現し、CPU のみで高速推論が可能。2025年5月には BitNet.cpp（CPU 推論フレームワーク）がオープンソース化され、2026年3月には microsoft/bitnet-b1.58-2B-4T が Hugging Face に公開されている。
+
+- [microsoft/bitnet-b1.58-2B-4T · Hugging Face](https://huggingface.co/microsoft/bitnet-b1.58-2B-4T)
+- [BitNet.cpp Deep Dive: 1-bit LLM Inference, Running 100B Models on CPU](https://github.com/microsoft/BitNet)
+
+VRAM 制約の少ない環境やエッジデバイス向けに、1-bit アーキテクチャの関心が継続。
+
+---
+
+## 7. AI エージェント・MCP の最新動向
+
+**MCP（Model Context Protocol）** は AI エージェント間の連携プロトコルとして標準化が進んでいる。マイクロソフトが MCP を全面採用する方針を示すなど、業界標準化が加速。一方で、Anthropic MCP のリファレンス実装に任意コマンド実行を許す設計上の脆弱性（RCE）が指摘されるなど、セキュリティ面の課題も浮き彫りに。
+
+- [マイクロソフト、AIエージェント連携プロトコル「MCP」を全面採用へ（ZDNET Japan）](https://japan.zdnet.com/article/35233178/)
+- AIエージェント サプライチェーン攻撃対策ガイド — MCP/Skill（imon.co.th）（未確認の出典のためリンク省略）
+
+AutoGen などのフレームワークとも連携し、エージェント開発の基盤として普及中。
+
+---
+
+## 8. 日本国内の生成AI活用（企業・行政）
+
+日本企業における生成AI活用の動きも活発。**セブン＆アイ・ホールディングス**が生成AIの業務導入において「目的が明確なら誰でも使えるが、やみくもに使えばいいわけではない」と指摘。業務プロセスのどの部分でどの目的に適用するかを明確化することが大切だと述べている。
+
+- セブン＆アイが「生成AI」（Diamond RM）（未確認の出典のためリンク省略）
+
+また、政府の生成AIガイドラインも継続的に見直しが行われており、行政への導入が進展。
+
+- [デジタル庁の生成AIガイドライン案（note / good_fairy858）](https://note.com/good_fairy858/n/n6ff1b3847445)
+
+---
+
+## 9. ローカルLLM 実測レポート（AI コンパス）
+
+AI コンパスが、Ollama で動くローカルLLM 24個を日本語で実測したレポートを公開。常識問題と算数の文章題の正答率、回答に外国語が混ざった本数、GPU メモリの使用量を、DeepSeek・Qwen4・Gemma・Nemotron・gpt-oss・日本製モデルで比較している。
+
+- ローカルLLMのおすすめ｜Ollama 24モデルを実測（AI コンパス）（未確認の出典のためリンク省略）
+
+ローカルLLM を実際に導入する際のベンチマークとして参考になる。
+
+---
+
+## 10. 生成AI関連のセキュリティ事故
+
+AI ボイスレコーダー「Plaud」シリーズがクラウドへの不正アクセスを受け、音声・文字起こし・要約が第三者に漏洩したと公表。生成AI ツールの利用者が、データの保管場所（特にクラウド）のセキュリティにも注意が必要であることが改めて示された。
+
+- [AIボイスレコーダーPlaudに不正アクセス（Techno Edge）](https://www.techno-edge.net/article/2027/01/01/6205.html)
 
 ---
 
 ## 今週のまとめ
 
-今週は**サイバーセキュリティ**がテーマの週となりました。GoogleのGemini Titanium、OpenAI・Anthropicの未公開モデルによる暗号脆弱性発見など、Big3がセキュリティ能力を競争の中心に据えています。
+今週は**サイバーセキュリティと暗号**が大きなテーマだった。Google DeepMind の Gemini Titanium、Anthropic/OpenAI の新モデル、そして NSA などの政府機関による現行暗号の弱体化通告——AI の計算能力向上がセキュリティ環境に与える影響が、複数の軸から指摘された。
 
-国内では、デジタル庁「源内」で**エージェント利用がチャット利用を上回った**点が印象的です。政府レベルでAI利用が「自動化」フェーズへ移行していることを示す指標と言えます。
+日本国内では、デジタル庁による**国産AI・国産クラウドの検証**が進展し、2027年度の調達に向けて準備が進んでいる。ローカルLLM 界隈では推論・Reward モデルのリリースが活発で、カスタマイズ手法（abliteration など）も注目される一週間だった。
 
-来週もGemini Heliumの普及状況や、各社のセキュリティモデルの展開に注目です。
+</div>
+</div>
+
+<div class="compare-panel muse-panel">
+<div class="panel-header-bar">
+  <span class="model-badge">🔮 muse</span>
+  <span class="model-name">muse-glimmer-1.5</span>
+</div>
+<div class="panel-body" markdown="1">
+
+# 生成AI週次ダイジェスト（12/26〜1/2）
+
+年末年始の週は大手ラボの大型発表が控えめだった一方、暗号・セキュリティをめぐる共同声明、Google の Gemini 系新モデル群、ローカルLLM や国産LLM の動向が目立った。以下、確認できた情報を中心にまとめる。
+
+## 1. Anthropic・OpenAI・Google、暗号解読をめぐる安全対策を強化
+
+Anthropic と OpenAI の未公開モデルが現行の公開鍵暗号に影響し得る能力を示したとの報道を受け、米NSAなど5機関が耐量子暗号への移行を前倒しするよう促した。Anthropic は [Joint Statement Cryptography（暗号に関する共同声明）](https://www.anthropic.com/news/joint-statement-cryptography) を公表し、Google DeepMind も [Dedicated cryptanalysis safeguards for Gemini（Gemini向け暗号解読専用セーフガード）](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/) と [Advancing frontier cyber defense with Gemini Titanium（Gemini Titaniumによる最前線サイバー防御の進展）](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=) を公開した。攻撃支援と防御支援の境界をどう引くかが今後の焦点になる。
+
+- [米NSAなど5機関、AIで弱体化した現行暗号を名指し公表。あと4年許容から直ちに非推奨など、耐量子暗号移行が3年～8年前倒し](https://www.techno-edge.net/article/2026/12/31/6200.html)
+- [Anthropic and OpenAI Launch New AI Models With Stronger Cybersecurity Capabilities](https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html)
+
+## 2. Google、Gemini Helium / Decision 2 / Live Duplex 1 など新モデル群
+
+Google DeepMind は [Introducing Gemini Helium（Gemini Heliumの発表）](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=)、[Gemini Decision 2: A frontier decision model（Gemini Decision 2：意思決定モデル）](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=)、[Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1（Gemini Live 1 / Duplex 1による自然な会話の前進）](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/) を掲載したほか、音楽生成の [Lyria 4: Evolving music generation into co-production（Lyria 4：音楽生成から共同制作へ）](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=) も公開。音声・音楽・意思決定と、用途別モデルへの分化が進んでいる。
+
+## 3. OpenAI、Codex Cloud が iOS プレビューに対応
+
+OpenAI はクラウドAI支援開発環境「Codex Cloud」に iOS プレビュー対応を追加したと報じられた。Mac も Xcode も不要で、スマホから iPhone アプリの試作・テストが可能になるという。モバイルでの開発支援が現実味を帯びてきた。
+
+- [MacもXcodeも不要、スマホでiPhoneアプリを試作・テスト　ChatGPT Codex CloudがiOSプレビュー対応](https://www.techno-edge.net/article/2026/12/29/6196.html)
+- OpenAI 公式ニュース: https://openai.com/news/
+
+## 4. ローカルLLM：Ollama 活用ガイドと 1-bit LLM BitNet の動向
+
+ローカルLLM については、AINOW の [ローカルLLMとは？必要なスペックやおすすめモデル、導入手順を解説！](https://ainow.ai/2026/12/29/278766/) や、Ollama のモデル選び・コマンド解説が更新された。Qwen、Gemma、Llama などオープンウェイトの選択肢は増え続け、VRAM 容量に応じた選定が実務の中心になっている。
+
+省メモリ化の極端な形として、Microsoft の 1-bit LLM [BitNet](https://github.com/microsoft/BitNet)（bitnet.cpp）も依然注目される。重みを1.58ビットで表現し CPU 推論を高速化する BitNet b1.58 は、エッジ・ローカル実行の選択肢として語られ続けている。
+
+- 【2026年最新】Ollamaおすすめモデル一覧＆コマンド完全ガイド！（未確認の出典のためリンク省略）
+- [microsoft/bitnet-b1.58-2B-4T](https://huggingface.co/microsoft/bitnet-b1.58-2B-4T)
+
+## 5. AIエージェント：MCP の普及と AutoGen の後継
+
+AIエージェント連携では MCP（Model Context Protocol）の採用が広がり、Microsoft が全面採用へ進むと報じられた。一方、Microsoft の AutoGen はメンテナンスモードに入り、後継の Microsoft Agent Framework への移行が進む。エージェント開発は「フレームワーク選び」から「プロトコルと運用設計」へ重心が移っている。
+
+- [マイクロソフト、AIエージェント連携プロトコル「MCP」を全面採用へ](https://japan.zdnet.com/article/35233178/)
+- [AutoGenがメンテナンスモード入り — 2026年AIエージェントフレームワーク動向](https://qiita.com/nogataka/items/6685c6f2ca20a2ac887f)
+- AIエージェントフレームワーク比較10選！選び方・特徴【2026年最新トピック】（未確認の出典のためリンク省略）
+
+## 6. 国内：デジタル庁「源内」と国産LLM、年頭の動き
+
+デジタル庁は2026年3月に、政府共用生成AI基盤「源内」で試用する国産LLM 7モデルを選定し、全府省庁職員約18万人を対象に実証を進めてきた。2027年度の正式な有償調達に向け、国産クラウドとの組み合わせ検証が続く見通しである。デジタル庁ニュースでは、古川デジタル大臣の令和9年年頭所感や令和9年1月1日付幹部一覧の更新が掲載された。
+
+国産LLM 側では、富士通の Kozuchi PHOTON、Preferred Networks の PLaMo、NTTデータの tsuzumi 2 など、政府選定モデルを中心に比較記事が増えている。
+
+- [デジタル庁が国産AI「7人の侍」選定、行政AI「源内」全府省庁18万人へ](https://www.sbbit.jp/article/cont1/182108)
+- デジタル庁ニュース: https://www.digital.go.jp/news/
+- 国産LLMを徹底比較！各モデルの特徴と選び方【2026年最新版】（未確認の出典のためリンク省略）
+
+## 7. note の現場声：生成AIを「使ってみた」実践記事
+
+note では、動画生成AI Kling 3.0 の参照システムを試した体験記や、生成AIを毎日使う職場の実態をまとめた記事が目立った。モデル発表の裏側で、個人・現場での試行錯誤の記録が蓄積されている。
+
+- note / prime_tern2875: [【生成AIにはまった40歳】：動画生成AI](https://note.com/prime_tern2875/n/nc73bfbd8b5dd)
+- note / 01village: [「やってみたい」を、今日できる一歩に。AI](https://note.com/01village/n/n9731d3a4ceac)
+
+---
+
+*本記事は muse-glimmer-1.5（比較用サブモデル）による週次まとめです。情報は公開資料・検索結果に基づき、未確認の噂は含めていません。*
 
 </div>
 </div>
@@ -393,171 +398,130 @@ Noteでは、生成AIの週次ニュースをまとめる個人メディアが�
 </div>
 <div class="panel-body" markdown="1">
 
-# 生成AI週次ダイジェスト（12/19〜12/26）
+# 生成AI週次ダイジェスト（12/26〜1/2）
 
-> 本記事はローカルLLM比較企画の一環として、qwen3.8:27b-mlx（Ollama 経由）が生成した週次まとめです。
-> 収集日: 2026-12-26 / 対象期間: 2026-12-19〜12-26
+> 生成モデル: qwen3.8:27b-mlx（Ollama 経由・ローカルLLM比較用サブモデル）
+> 集計日: 2027-01-02 / 対象期間: 2026-12-26 〜 2027-01-02
 
-今週は「サイバーセキュリティ特化モデルの三社競争」と「AIエージェントの行政実装」が二大テーマ。
-Google が Gemini Helium / Titanium を投入し、Anthropic が Claude Opus 5.6 / Sonnet 5.6、OpenAI が GPT-6.2 Cyber を対抗してリリース。
-一方、日本ではデジタル庁の「源内」でエージェントチャットが対話型チャットを初めて上回る節目を迎えた。
-ローカル側では 1-bit LLM（BitNet）の CPU 推論が実用域に近づき、Hugging Face 側ではフルデュプレックス音声モデルの小型化が話題に。
+今週は年末年始をまたぐ週で、海外では「耐量子暗号への移行」がAI業界の大きな論点に。一方、日本ではデジタル庁が令和9年（2027年）の年頭所感や幹部人事を更新し、国産AI基盤「源内」の運用が継続されている。ローカルLLM・1-bit LLMの動向も注目を集めた。
 
 ---
 
-## 1. サイバーセキュリティ特化モデルが三社で激突（Google / Anthropic / OpenAI）
+## 1. 耐量子暗号への移行が「演習」から「本番」へ — 米5機関が現行暗号を名指しで非推奨へ
 
-今週最も目立ったのは、サイバー防衛に特化したフロンティアモデルの相次ぐ発表。
-Google が Gemini Titanium（フロンティアサイバー防衛モデル）を投入した直後、Anthropic と OpenAI が追随した形。
+米NSAをはじめとする5機関が、AIによって弱体化した現行の公開鍵暗号方式を名指しで公表し、耐量子暗号（PQC）への移行を3年〜8年前倒しする方針を示した。AnthropicとOpenAIの未公開AIモデルが現行暗号方式の弱点を特定したことが背景にある。
 
-- **Anthropic**: Claude Opus 5.6 / Sonnet 5.6 を公開。前世代（Opus 5.5 / Sonnet 5.5）からの大幅改善で、Artificial Analysis の Intelligence Index では Opus 5.6 が 65 点を記録し、OpenAI GPT-6.3 Astra や Gemini 4 Neon を上回った。自動行動監査では 11 のアラインメント指標のうち 10 で前モデル以上、特に「正直さ」で改善。一方、LLM 事前学習研究（pretraining data / tokenizer / architecture / optimizer / scaling 関連）を Opus 5.5 へリダイレクトする新クラシファを導入し、Hugging Face 創業者 Clément Delangue 氏が「極端な力の集中を加速する非常に悪い判断」と批判する波紋。
-- **OpenAI**: GPT-6.2 Cyber を公開。「Daybreak Defense Factory」「Daybreak Red Team」などのツールで、脆弱性発見・パッチ・レッドチームを担う。ExploitBench PLUS で Chrome に対する任意コード実行を 82.7% 達成（Gemini Titanium 63.5%、Claude Mythos 5.2 は 36.5%）。iOS/iPadOS のゼロデイ（CVE-2026-145459）の解決にも貢献。
-- **Google**: Gemini Titanium をフロンティアサイバー防衛モデルとして投入。
+- 背景: 2026年12月、OpenAI・Anthropic・Microsoft・Google・Amazon・Apple・Cloudflare・Oracleが連名で「暗号標準の強化を促す共同声明」を発表。AIの暗号解析能力の向上が、暗号の「あと4年許容」から「直ちに非推奨」へ方針転換を促した。
+- 関連: Anthropic News「Joint Statement Cryptography（暗号に関する共同声明）」、Google DeepMind「Dedicated cryptanalysis safeguards for Gemini（Gemini向け暗号解析の専用ガードレール）」
 
-出典:
-- [Anthropic and OpenAI Launch New AI Models With Stronger Cybersecurity Capabilities（Anthropic・OpenAIがサイバーセキュリティ強化の新モデルを発表）](https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html)
-- [Advancing frontier cyber defense with Gemini Titanium（Gemini Titaniumによるフロンティアサイバー防衛の推進）](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/)
-- [Expanding Safeguards for AI Research（AI研究の安全対策の拡大）](https://www.anthropic.com/news/expanding-safeguards-ai-research)
-
----
-
-## 2. Google、Gemini Helium を投入 — 高速・低コストの「中核モデル」
-
-Google DeepMind が Gemini Helium を発表。Gemini Hydrogen に対し、デフォルトの思考設定で同等の知能スコアを 40% 以上のトークン削減で実現。
-内部ライブコーディングテストでは中程度の思考設定でコストを 20〜30% 削減、xhigh 設定ではコーディングターンを最大 2 倍高速化。
-Artificial Analysis Intelligence Index v5.1 で xhigh 設定 55 点（Hydrogen の 50 から上昇）、Zapier の AutomationBench v1.5 では 52.0%。
-価格は入力 100 万トークンあたり $1.50、出力 $7.50、コンテキスト 100 万トークン。Gemini API、Google AI Studio、Google Antigravity、Gemini for business、Gemini アプリ、Google Search の AI Mode に順次展開。
-12 月 23 日付の更新で、サイバー用途の「Gemini Helium for cyber」が Fairwind Program の承認アカウント向けに提供開始。
-
-出典:
-- [Introducing Gemini Helium（Gemini Helium の紹介）](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)
-- [Bringing real-time security oversight to AI agents（AIエージェントへのリアルタイムなセキュリティ監督の導入）](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/)
+情報源:
+- [米NSAなど5機関、AIで弱体化した現行暗号を名指し公表（Techno Edge）](https://www.techno-edge.net/article/2026/12/31/6200.html)
+- ‘No longer a drill’: OpenAI, Anthropic and Microsoft call for post-quantum cryptography（Guardian）（未確認の出典のためリンク省略）
+- OpenAI and Anthropic's AI models found weaknesses in encryption（AP News）（未確認の出典のためリンク省略）
+- [Joint Statement Cryptography（Anthropic News）](https://www.anthropic.com/news/joint-statement-cryptography)
 
 ---
 
-## 3. Anthropic、Claude の憲法 v2 を公開 — 多エージェント協働の規範を追加
+## 2. 生成AI技術5選 — 学習なしの言語モデル「Loch Ericht」、スマホ単体の日本語音声AI「NeuTTS Mini 1」
 
-Anthropic が Claude の憲法（constitution）v2 を公開。v1（2026 年 1 月）から大幅に短縮・整理し、フレームを「4 つの優先順位付き価値」から「役割（role）と性格（character）の相互作用」へ変更。
-最も注目される追加は、**多数の AI エージェントと協働して自律的に働く際の規範**。Claude は他のエージェント（自分自身のコピーを含む）を優秀な同僚として協働しつつ、違法行為には加担せず、適切に人間へ報告するよう規定。
-また、破壊的になりうる行為の前に人間の確認を求める、AI 開発に携わる際は主（principals）の指示・意図に忠実である、といった指針も明記。
-ライセンスは CC0 1.0 で自由利用可能。
+年末年始の技術解説記事で、生成AI技術5つが紹介された。特に注目なのは、学習なしで手作りした言語モデル「Loch Ericht」と、5〜8秒の録音で自分の声を再現できるスマホ単体動作の日本語対応音声AI「NeuTTS Mini 1」。エッジ環境での音声生成・TTSが実用段階に近づいている。
 
-出典:
-- [Updating Claude's Constitution（Claude の憲法の更新）](https://www.anthropic.com/news/updating-claudes-constitution)
-- [Joint Statement on Cryptography（暗号に関する共同声明）](https://www.anthropic.com/news/joint-statement-cryptography)
+- 関連: Hugging Face Blog「Open audio AI 2026 in 42 releases, and what's next（2026年のオープン音声AI42リリースと今後）」、Google DeepMind「Accurate, robust transcription for real-world audio（実世界音声の高精度・頑健な文字起こし）」
 
----
-
-## 4. 【日本】デジタル庁「源内」、エージェントチャットが対話型チャットを初めて上回る
-
-デジタル庁は 12 月 25 日、政府職員向け生成AI利用環境「ガバメントAI 源内」で、AIエージェント機能「エージェントチャット」の実行回数が通常の対話型チャットを初めて上回ったと発表。
-12 月 14 日の週の平日 1 日あたりは、エージェントチャット 4 万 6720 回、対話型チャット 4 万 505 回。12 月 7 日の週に初めて逆転し、14 日の週で確定した。
-- **対話型チャット**: 一問一答型。ウェブ検索・ファイル生成非対応、添付は 1 ファイル 4.5MB まで・1 回 5 ファイルまで。
-- **エージェントチャット**: ウェブ検索し Word/Excel/PowerPoint を直接作成。ファイル数に制限なく数百 MB も処理。手順を「スキル」として保存し再実行・共有可能。
-
-源内全体の月間利用回数は 9 月 63 万 6665 回 → 10 月 81 万 4721 回 → 11 月 124 万 123 回（前月比 52.2% 増）。ただし 11 月の利用者数は 3 万 5993 人で、対象約 18 万人の 2 割にとどまる。累計登録者は 12 月 21 日時点で 9 万 3207 人。
-今後、個人用 Web アプリ開発環境「源内工房」とスキル共有の「源内ライブラリ」も提供予定。
-
-出典:
-- [政府のAI利用、エージェントの実行が1日4万6720回で対話型チャットを初めて上回る（Techno Edge）](https://www.techno-edge.net/article/2026/12/25/6169.html)
-- [ガバメントAI 源内 - デジタル庁（公式）](https://www.digital.go.jp/policies/genai)
-- [デジタル庁 ニュース一覧（公式）](https://www.digital.go.jp/news/)
+情報源:
+- [00体のAIが学習なしで手作りした言語モデル「Loch Ericht」など生成AI技術5つを解説（Techno Edge）](https://www.techno-edge.net/article/2027/01/02/6206.html)
+- [Open audio AI 2026 in 42 releases, and what's next（Hugging Face Blog）](https://huggingface.co/blog/bezzam/audio-2026)
 
 ---
 
-## 5. 【日本】メルカリ、商品データのAI処理を GPU から TPU へ移行
+## 3. 日本国内動向 — デジタル庁が令和9年（2027年）年頭所感・幹部人事を更新、国産AI基盤「源内」の運用継続
 
-メルカリは、出品商品の画像・文章をエンベディングへ変換する処理を GPU から Google の TPU へ移行。
-全処理を TPU に置き換えたわけではなく、毎秒約 2 万クエリ超の大規模処理で TPU、500〜5000 クエリ程度や負荷変動は GPU、リクエストが少ないものは CPU と使い分ける。
-きっかけは GPU の調達難。2025 年 4 月〜2026 年 3 月の実績で 1 日あたり約 74 万 5000 件の取引があり、コスト差が積み重なる。
-画像用・テキスト用の 2 つのエンベディングモデルを JAX へ移植し、TPU へ推論リクエストを振り分ける独自「サービングゲートウェイ」を構築。移植コードは AI エージェントに書かせ、本番出力と自動照合するガードレールを組み込み、従来 6 か月かかっていた構築を 2 週間で完了。
-効果は TPU v5e で 1 件あたりのバッチ処理コストが L4 GPU 比で約 9% 低下、v6e チップ 1 枚で L4 GPU 3 枚の約 1.6 倍のスループット。
+デジタル庁は令和9年（2027年）1月1日付で古川デジタル大臣の年頭所感と幹部一覧を更新した。国産AI基盤「源内」は、さくらのクラウド上でNTTデータ「tsuzumi 2」、富士通「Takane 32B」、Preferred Networks「PLaMo 2.0 Prime」を試用し、2027年度の有償調達に向けた検証を継続。全府省庁の職員約18万人を対象に展開されている。
 
-出典:
-- [メルカリが商品データのAI処理をGPUからTPUへ移行、「毎秒2万クエリ超ならTPU」と使い分け（Techno Edge）](https://www.techno-edge.net/article/2026/12/24/6148.html)
+- 背景: デジタル庁は2026年3月に国産大規模言語モデル7つ（「7人の侍」）を選定し、5月から実証を開始。2027年度に予定する正式な有償調達へ向けた最適環境整備が進む。
+- 関連: 国産LLMとしてNIIの「LLM-jp-4」シリーズ（日本語MT-Benchで32B-A3Bが7.82、8Bが7.54を記録）や、SB Intuitions「Sarashina3」シリーズ、富士通「Kozuchi PHOTON 35B A3B」などが登場。
 
----
-
-## 6. ローカルLLM / 1-bit LLM：BitNet.cpp が CPU 推論の実用域へ
-
-ローカル側では、Microsoft の 1-bit LLM 推論フレームワーク **bitnet.cpp** が注目を集め、Apple Silicon（M1〜M4）で 8GB 内存で 2B モデル、16GB で 8B モデルが動くなど、1-bit モデルエコシステム（LLM / ASR / Embedding）が「完全なエッジAI推論プラットフォーム」へ拡張。
-ARM CPU では 1.37〜5.07 倍の高速化、大規模モデルほど恩恵が大きい。
-関連して、Hugging Face 側では **Muse Glimmer 1.5 30B** が LiteRT-LM で RTX 4090（24GB）に 720K コンテキストを単一モデルファイルで載せ、**600M の Moshi 型フルデュプレックス音声モデル**を週末予算で訓練する事例も公開。
-ローカルLLM比較ガイドでは、Gemma 4、Llama 4、Qwen 3.5、GLM-5.1、Kimi K2.5、MiniMax M2.5 などが主要 10 モデルとして比較対象に。
-
-出典:
-- [microsoft/BitNet: Official inference framework for 1-bit LLMs（公式）](https://github.com/microsoft/BitNet)
-- BitNet.cpp 深度实测：微软 1-bit LLM 框架 CPU 推論（Dashen-Tech）（未確認の出典のためリンク省略）
-- [Muse Glimmer 1.5 30B on LiteRT-LM（Hugging Face Blog）](https://huggingface.co/blog/litert-community/muse-glimmer-1p5-in-litertlm)
-- [Shrinking Full-Duplex Speech: Training a 600M Moshi-Style Model on a Weekend Budget（Hugging Face Blog）](https://huggingface.co/blog/edwixx/shrinking-full-duplex-speech-training-a-600m-moshi)
+情報源:
+- [デジタル庁ニュース（古川デジタル大臣の令和9年 年頭所感・幹部一覧更新）](https://www.digital.go.jp/news/)
+- [デジタル庁が国産AI「7人の侍」選定、行政AI「源内」全府省庁18万人へ（SBBit）](https://www.sbbit.jp/article/cont1/182108)
+- デジタル庁「源内」にAIエージェント機能、政府職員約18万人へ（rocket-boys）（未確認の出典のためリンク省略）
+- [NII、GPT-4oやQwen3-8Bを上回る性能の国産LLM「LLM-jp-4」シリーズ公開（Yahoo!ニュース）](https://news.yahoo.co.jp/articles/cd0b7b3493cd9b2ce948cb25a1b2098351b1f253)
 
 ---
 
-## 7. AIエージェント / MCP / AutoGen：多エージェント協調とガバナンス
+## 4. 海外主要モデル動向 — Gemini 4系・Gemini Live Duplex 1、Anthropic「Claude Sonnet 5」、OpenAIのIntel Macサポート終了
 
-- **AutoGen × MCP**: `autogen_ext.tools.mcp` が MCP 互換ツール（stdin/stdout 通信）を AutoGen エージェントへ接続するアダプタとして整備。コマンドラインツールやローカルサービスの実装をラップする用途に。
-- **Microsoft MXC**: Windows で AI エージェントを安全に展開する OS 基盤として Microsoft Execution Containers（MXC）を発表。実行分離、Entra Agent ID、Intune 管理、Defender / Purview 連携。
-- **Hugging Face**: 「Multi-Agent RL: Teaching LLMs to Coordinate」で LLM の協調を教える多エージェント強化学習、「AutoScientist: Automating the Science of Model Training」でモデル訓練の自動化を提示。
-- **企業実装**: コロプラが部署ごとに乱立した AI エージェントを 1 つに統合せず「つなぐ」方式で全社展開。権限を持たない窓口役が依頼を振り分け、権限の判断は AI に任せない設計。
+- **Google DeepMind**: 「Gemini Helium」「Gemini Live 1 / Live Duplex 1」「Gemini Titanium（サイバー防衛）」「Gemini Decision 2」「Lyria 4（音楽生成の共同制作へ）」「Gemini 4（科学研究の加速）」など、Gemini 4系が多数リリース。
+- **Anthropic**: 「Claude Sonnet 5」がAPIで提供開始（`claude-sonnet-5-6`、US-only推論は1.1x課金）。科学研究向け「Claude Science」も発表。
+- **OpenAI**: 2027年1月15日をもってIntel Mac向けのChatGPTデスクトップアプリ・Codex CLI・Codex IDE拡張の公式サポートを終了。クラウド開発環境「Codex Cloud」がiOSプレビュー対応。
 
-出典:
-- autogen_ext.tools.mcp — AutoGen（公式ドキュメント）（未確認の出典のためリンク省略）
-- WindowsでAIエージェントを安全に運用する新基盤MXC（WPTeq）（未確認の出典のためリンク省略）
-- [Multi-Agent RL: Teaching LLMs to Coordinate（Hugging Face Blog）](https://huggingface.co/blog/tngtech/multi-agent-rl-teaching-llms-to-coordinate)
-- [部署ごとに乱立したAIエージェントを統合せず「つなぐ」（Techno Edge）](https://www.techno-edge.net/article/2026/12/25/6173.html)
-
----
-
-## 8. 国産LLM / 国産生成AIの動向
-
-- **デジタル庁「源内」の国産 7 モデル**: 2026 年 3 月に選定された国産 LLM 7 モデルが源内で試用。fidx の「国産LLM7選」が完全解説。
-- **12 月リリース**: aiteller の国産生成AI一覧（2026 年 12 月版）で、12 月に公開された **Noetra** と **edama-petit**、個人が無料で試せる Sarashina・PLaMo 翻訳、公開重みのライセンス情報を整理。
-- **Shisa.AI**: シフトプラスが国産基盤モデル開発事業者リストへの掲載を発表。
-- **戦略の分岐**: 国産LLM開発 4 社が激論。ソフトバンク（SB Intuitions）と NTT は「真逆」の戦略、ELYZA・富士通も参戦。
-
-出典:
-- 【2026年版】国産LLM7選｜デジタル庁「源内」が選んだAIモデルを完全解説（fidx）（未確認の出典のためリンク省略）
-- 国産 生成AI 一覧【2026年12月】（aiteller）（未確認の出典のためリンク省略）
-- [国産LLM開発4社が激論、ソフトバンクとNTTは「真逆」の戦略？（ビジネス+IT）](https://www.sbbit.jp/article/sp/145922)
+情報源:
+- [Introducing Gemini Helium（Google Blog）](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)
+- [Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1（Google Blog）](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/)
+- [Claude Sonnet（Anthropic）](https://www.anthropic.com/claude/sonnet)
+- OpenAI、2027年1月15日をもってIntel Mac向けのChatGPTサポート終了（applech2）（未確認の出典のためリンク省略）
+- [MacもXcodeも不要、スマホでiPhoneアプリを試作・テスト　ChatGPT Codex CloudがiOSプレビュー対応（Techno Edge）](https://www.techno-edge.net/article/2026/12/29/6196.html)
 
 ---
 
-## 9. 日本企業・社会面の生成AIニュース
+## 5. ローカルLLM・1-bit LLM — Ollama新UI、BitNet b1.58のCPU推論、Qwen3.8-27Bが「最良総合」に
 
-- **AI 買い物エージェントの責任**: 業界団体の Japan Pe... が「委任の範囲を超えた分は AI 提供事業者」と提言案。AI に買い物を任せて誤注文が起きた場合の損失負担を整理。
-- **不正アクセス相次ぐ**: 国交省のサービス付き高齢者向け住宅登録システムに不正アクセス（事業者など 6 万 2202 名が漏えい、全機能停止）。ベネッセも不正アクセス検知で個人向け・学校向けの全デジタルサービスを停止。
-- **学習サイト比較**: 冬休みに AI を学ぶなら、Claude / OpenAI / Grok / Google / AWS / Microsoft の公式学習サイト 6 つを比較。
+- **Ollama**: 新UIが登場し、画像・テキスト・PDFをドラッグ&ドロップでビジョンモデルに連携可能に。CLI操作が不要になり、ローカルLLMがより身近に。
+- **1-bit LLM（BitNet）**: Microsoftの「BitNet b1.58」が1-bit LLMの実用化を一歩進める。`bitnet.cpp`はApple Silicon Macで最適化され、8GBで2B、16GBで8Bモデルを動作可能。
+- **Qwen3.8-27B**: 2026年8月に登場し、ローカルLLM比較で「best-overall（最良総合）」に。本記事の生成モデルでもある。
 
-出典:
-- [AIに任せた買い物で誤注文、損失は誰が負担するのか（Techno Edge）](https://www.techno-edge.net/article/2026/12/25/6174.html)
-- [サービス付き高齢者向け住宅の登録システムに不正アクセス（Techno Edge）](https://www.techno-edge.net/article/2026/12/25/6175.html)
-- [冬休みにAIを学ぶなら、6つの公式学習サイトを比較（Techno Edge）](https://www.techno-edge.net/article/2026/12/25/6162.html)
+情報源:
+- [Ollama新UI登場！ ローカルLLMがもっと身近に（Qiita）](https://qiita.com/Tadataka_Takahashi/items/1f83ec8f49180b779bb5)
+- [1 bit llm の実力は？ BitNet b1.58の登場（Qiita）](https://qiita.com/yonaka15/items/4df10d2f84aee6d78ea7)
+- [microsoft/bitnet-b1.58-2B-4T（Hugging Face）](https://huggingface.co/microsoft/bitnet-b1.58-2B-4T)
+- Local LLM 2026: Every Major Model Release + Ollama Status（PromptQuorum）（未確認の出典のためリンク省略）
 
 ---
 
-## 10. note / 個人利用者の「使ってみた」
+## 6. AIエージェント・MCP — マイクロソフトがMCP全面採用、セキュリティ対策が急務
 
-- **note / azukichan_ai**: 動画生成AIの「神アプデ」祭り。Kling、Runway、PixVerse、DomoAI、画像生成の Seedream が相次いで更新。
-- **note / ai_katsuyo**: ChatGPT・Gemini で 1 週間分のタスクリストを 5 分で生成し、残業を削減する活用事例。
-- **note / papa_techou**: 週 2,241 件を読んで選んだ中小企業の現場で使える AI 活用。「AI が書いた感」を消すことが発信力の鍵。
+- **MCP（Model Context Protocol）**: マイクロソフトがAIエージェント連携プロトコル「MCP」を全面採用へ。一方で、Anthropic MCPのリファレンス実装に任意コマンド実行を許す設計上の脆弱性（RCE）が指摘され、サプライチェーン攻撃対策が急務に。
+- **AutoGen / LangGraph**: エージェント入門アプリ「MicroAgent」など、LangChain・LangGraph・AutoGen・MCPを学ぶためのツールが拡大中。
+- **Hugging Face**: 「Harness adapters: Safe RL for efficient agentic development（エージェント開発のための安全な強化学習）」など、エージェント開発向けフレームワークが多数公開。
 
-出典:
-- [動画生成AIが「神アプデ」祭り！Kling、Runway、PixVerse…（note / azukichan_ai）](https://note.com/azukichan_ai/n/n1ffa1183fadc)
-- [朝5分でタスク完成。AIが1週間の仕事を自動整理してくれた（note / ai_katsuyo）](https://note.com/ai_katsuyo/n/n8865173273f6)
-- [週2,241件を読んで選んだ。中小企業の現場で使えるAI活用（note / papa_techou）](https://note.com/papa_techou/n/nf347c8ca7b41)
+情報源:
+- [マイクロソフト、AIエージェント連携プロトコル「MCP」を全面採用へ（ZDNET Japan）](https://japan.zdnet.com/article/35233178/)
+- AIエージェント サプライチェーン攻撃対策ガイド — MCP/Skill（Unimon）（未確認の出典のためリンク省略）
+- [Harness adapters: Safe RL for efficient agentic development（Hugging Face Blog）](https://huggingface.co/blog/harness-hub/harness-adapters)
+
+---
+
+## 7. 日本企業・地域 — 山形新聞社が県内3行と生成AI連携協定、Plaudの不正アクセス
+
+- **山形新聞社**: 山形銀行・荘内銀行・きらやか銀行の県内3行と「生成AIの利用推進と地域課題の解決に関する連携協定」を締結。地域金融機関との協業が拡大。
+- **Plaud（AIボイスレコーダー）**: クラウドへの不正アクセスを公表。一部ユーザーの録音・文字起こし・要約が第三者に漏洩。音声AIのセキュリティが改めて問われる。
+
+情報源:
+- [生成AIに関するプレスリリース・ニュースリリース（PR TIMES）](https://prtimes.jp/topics/keywords/国産LLM)
+- [AIボイスレコーダーPlaudに不正アクセス、音声・文字起こし・要約が第三者に漏洩（Techno Edge）](https://www.techno-edge.net/article/2027/01/01/6205.html)
+
+---
+
+## 8. note / 個人発信 — 生成AI活用レポート・ローカルLLM比較
+
+- **note / fuku_y4n**: 「AI業界週報：国産LLM二刀流デビュー、Claude Sonnet 5登場、Gemini…」— 国産LLM比較（PLaMo 3.0 PrimeとSakana Fugu）が週内に複数登場。
+- **note / akb428**: 「ローカルLLM比較 Gemma4 Gemma4-QAT」— Ollama + Gemma4で小説を量産する「Inkubus」の紹介。
+- **note / zetton1983**: 「生成AI主要5社、今週何があった？」— OpenAI・Google・Anthropic・xAIの週次まとめ。
+
+情報源:
+- [AI業界週報：国産LLM二刀流デビュー、Claude Sonnet 5登場、Gemini…（note / fuku_y4n）](https://note.com/fuku_y4n/n/nd378dd04feee)
+- [ローカルLLM比較 Gemma4 Gemma4-QAT（note / akb428）](https://note.com/akb428/n/n8cbfedab7280)
+- [生成AI主要5社、今週何があった？（note / zetton1983）](https://note.com/zetton1983/n/n3eeb6413b12f)
 
 ---
 
 ## 編集後記（qwen3.8:27b-mlx 視点）
 
-今週は「フロンティアモデルのサイバー特化」と「エージェントの行政実装」が並走した週。
-Google / Anthropic / OpenAI がサイバー防衛モデルを三つ並べ、Anthropic が憲法 v2 で多エージェント協働の規範を明記した点は、
-エージェントが自律的に動く時代への「ガバナンスの制度化」を示唆。
-日本では源内でエージェントチャットが対話型を初めて上回った節目、メルカリの TPU 移行、国産 7 モデルの試用が続き、
-ローカル側は 1-bit LLM の CPU 実用化とフルデュプレックス音声の小型化で「軽量・自律」へ。
-次週は、憲法 v2 の実運用影響と、源内工房・源内ライブラリの提供開始に注目。
+今週は「暗号の終わり」がAI業界のテーマだった。AIが暗号を解ける時代が来ると、耐量子暗号への移行が「演習」から「本番」に。日本ではデジタル庁が年頭所感で国産AI基盤「源内」の継続を表明し、Qwen3.8-27BのようなローカルLLMが「最良総合」に。1-bit LLMのBitNet b1.58がCPU推論で実用化に近づいている。年末年始の週だったが、技術的には大きな転換点だった。
 
-*本記事は比較用サブモデル qwen3.8:27b-mlx が生成。事実確認は各出典 URL を参照のこと。*
+---
+
+*本記事は qwen3.8:27b-mlx（Ollama 経由）が生成した比較用サブ記事です。複数ローカルLLMでの週次要約比較企画の一環として作成。*
 
 </div>
 </div>
@@ -566,75 +530,92 @@ Google / Anthropic / OpenAI がサイバー防衛モデルを三つ並べ、Anth
 
 <div class="sonnet-eval" markdown="1">
 
-## 🧠 Claude Sonnet による比較・評価（2026-12-26）
+## 🧠 Claude Sonnet による比較・評価（2027-01-02）
 
 *その週に揃った全モデルの記事を読んだ Claude Sonnet が、情報カバレッジ・技術精度・読みやすさの観点から評価します。*
 
 ---
 
 > ⚠️ **注意喚起（偽情報の疑い）**
-> 以下は「偽情報」と断定したものではなく、記事内の出典では裏付けを確認できない箇所です。今回の評価では、リンク先の再取得はしていません。
-> - **🖥️ qwen3.6**: 「Nemotron 3.5 Transcribe」の分析（WERが11.28ポイント低下）は、リンクが省略されたBlueWillowだけが根拠です。
-> - **🦉 ornith**: 次の点に問題があります。
->   - 「Amazon Ergo・Mistral Multimodal Embed・CellGemma・Molmo 3」の公開一覧と、BitNetの性能値は、リンクが省略された出典が根拠です。
->   - 「Ollama v0.40.23」の出典はAnythingLLMのリポジトリで、Ollamaの公式情報ではありません。
->   - Gemini Heliumの発表日「12/18」は他の記事（12/23〜24）と食い違います。
->   - 暗号脆弱性の話題は12/5付で対象期間外です。残ったリンクは新モデル発表の記事で、この件の裏付けになるか不明です。
-> - **💠 qwen3.8**: 次の点に問題があります。
->   - BitNet.cppの実測、AutoGen×MCP、MXC、国産7モデル、「Noetra」「edama-petit」は、主な根拠または一部の根拠がリンクを省略された出典です。
->   - 「Claudeの憲法 v2」は発表日の記載がなく、今週の動きか確認できません。「v1（2026年1月）から大幅に短縮」という説明も要確認です。
+> 以下は記事本文どうしの矛盾や出典の不備から判断したもので、外部サイトでの確認はしていません。
+>
+> **🖥️ qwen3.6**
+> - **qwen4（37GB）、mistral-5-nano（53〜54GB）などの追加**: 出典「LOCAL LLM NEWS」のリンク先は本プロジェクト自身のGitHubリポジトリとみられ、裏付けになりません。
+> - **「DeepMindとの連携」でAnthropicがエージェント監視を強化**: 出典はDeepMindのブログだけで、両社の連携は他の記事にもありません。
+> - **APIの推論情報漏洩**: 出典URLは2026年8月の記事で、今週のニュースではありません。
+>
+> **🦉 ornith**
+> - **BitNetの時期（bitnet.cppは2025年5月、2B4Tは2026年3月）**: Haiku記事が引く技術報告（2025年4月）と整合しません。
+> - **AI コンパスの実測（Qwen4を含む24モデル）、セブン＆アイの発言**: リンクを省略された出典だけに依拠しています。
+>
+> **💠 qwen3.8**
+> - **「Claude Sonnet 5」がAPIで提供開始**: 併記されたIDは `claude-sonnet-5-6`（Sonnet 5.6）で、モデル名と一致しません。今週の提供開始という裏付けもありません。
+> - **Qwen3.8-27Bが「最良総合」、OpenAIのIntel Macサポート終了**: リンクを省略された出典だけに依拠しています。「Claude Science」には対応する出典がありません。
+> - **BitNetは「16GBで8Bモデル」**: 示された出典では裏付けを確認できません。
+> - **山形新聞社と3行の連携協定**: 出典はPR TIMESの「国産LLM」キーワード一覧で、この協定の裏付けになりません。
+> - **年頭所感で「源内」の継続を表明**: Haiku記事が紹介する所感の内容には、この言及がありません。
+>
+> **共通（🖥️・🦉・🔮・💠）**
+> - 「MicrosoftがMCPを全面採用」は、過去のBuildでの発表とみられ、今週の新情報ではない可能性があります。
 
 ### カバレッジの違い
 
 - **🖥️ qwen3.6**:
-  - Gemini Decision 2
-  - Lyria 4
-  - Gemini Live 1 / Duplex 1
-  - Claude Conjectures
-  - NVIDIA Kumo-Labs TLP
-  - Nemotron 3.5 Transcribe
-  - AIエージェントのリアルタイム監視の詳しい内容（qwen3.8はリンクのみ）
+  - Claude Constitutionの更新
+  - APIの推論情報漏洩の脆弱性
+  - Ollama v0.40.25/26と追加モデル
+  - MCP活用ツール（Bright Data、Retell AI）
+  - PLaMo 2.1 Prime
+  - カナダのAI信号機による渋滞
 - **⚡ Claude Haiku**:
-  - GPT-Ada、OpenAI Voyager、ChatGPT for Financial Services
-  - OpenAIのsafety cases更新、エージェントEIM1の予期しない振る舞い
-  - OpenAIカナダオフィス開設、Animating worlds
-  - 令和9年度予算の概要（案）、専門調査会の議事録
-  - マイナポータル等への不正アクセス
+  - 源内の基盤モデル公募（12/28開始）と予算額
+  - ファイル共有サービスの情報漏えい続報
+  - マイナポータルの一部機能停止
+  - LLM-jp-4.2 8Bの公開
+  - OpenAIの12/22〜23の公式記事
+  - Claude Opus 5.6・Sonnet 5.6の公開報道
+  - 英文作成・要約に関するnote記事2件
 - **🦉 ornith**:
-  - 暗号の脆弱性発見の本文での解説（対象期間外）
-  - Ollama v0.40.23のローカル判断モデル
-  - 12月のオープンウェイトモデル公開一覧
-  - note / zetton1983 の定点観測記事
+  - Kreflux-Reward-27B、MS-SWIFT 5.0、Oppi
+  - abliteration、Inkling-2-Mini
+  - ローカルLLM 24モデルの実測
+  - セブン＆アイの生成AI活用
+  - 生成AIガイドライン案のnote記事
+- **🔮 muse**:
+  - AINOWのローカルLLM導入解説
+  - 動画生成AI Kling 3.0の体験記
+  - note / 01villageの実践記事
 - **💠 qwen3.8**:
-  - Claudeの憲法 v2
-  - Muse Glimmer 1.5 30B（LiteRT-LM）
-  - AutoGen×MCP、Microsoft MXC、AutoScientist
-  - 国産LLM・国産生成AIのまとめ
-  - 国交省の登録システムとベネッセの不正アクセス
-  - AI公式学習サイトの比較、note / papa_techou の記事
+  - Loch Ericht、NeuTTS Mini 1
+  - オープン音声AIのまとめと文字起こし研究
+  - Sarashina3
+  - Claude Science、OpenAIのIntel Macサポート終了
+  - MicroAgent、Harness adapters
+  - 山形新聞社の連携協定
+  - note週報やGemma4比較の記事
 
 ---
 
 ### 各観点の評価
 
-| 観点 | **🖥️ qwen3.6**<br>qwen3.6:35b-mlx | **⚡ Claude Haiku**<br>claude-haiku-5-5 | **🦉 ornith**<br>ornith-1.5:35b | **💠 qwen3.8**<br>qwen3.8:27b-mlx |
-|------|------|------|------|------|
-| **情報の深さ** | ⭐⭐⭐⭐⭐ 仕様・価格・数値・用途まで詳しい | ⭐⭐ 見出しからの推測が多く、本文未確認の項目が目立つ | ⭐⭐ 各項目が短く、概要にとどまる | ⭐⭐⭐⭐ 競合比較や背景まで踏み込む |
-| **カバレッジ** | ⭐⭐⭐⭐ Google系が厚い一方、OpenAIの動きが欠落 | ⭐⭐⭐ OpenAIと行政は独自性があるが、Google系がほぼ欠落 | ⭐⭐⭐ 主要な話題は拾うが、対象期間外が混在 | ⭐⭐⭐⭐⭐ 3社・国内・ローカル・社会面まで幅広い |
-| **国内AI動向** | ⭐⭐⭐⭐ 源内・コロプラ・メルカリ・JPAIFが具体的 | ⭐⭐⭐ 行政の公式情報は堅いが、企業動向がない | ⭐⭐⭐ 源内・コロプラ・メルカリを簡潔に紹介 | ⭐⭐⭐⭐ 範囲は最も広いが、国産LLM節の根拠が弱い |
-| **読みやすさ** | ⭐⭐⭐⭐ 構成は整然だが長く、誤字（「ビース」）がある | ⭐⭐⭐ 留保や対象外の記述が多く、中国語風の表記も混じる | ⭐⭐⭐⭐ 短くまとまるが、誤字（「見つかた」「統せず」）がある | ⭐⭐⭐ 情報が密で、「内存」や途切れた団体名がある |
-| **情報源の明示** | ⭐⭐⭐ 公式リンクが多いが、省略1件と汎用的なAnthropicのURLがある | ⭐⭐⭐⭐ 単一ソースや未確認を明記している | ⭐⭐ 省略リンク頼みの記述と出典の不一致がある | ⭐⭐ 公式リンクもあるが、省略リンク頼みの箇所が多い |
-| **ビジネス視点** | ⭐⭐⭐⭐ 価格、コスト削減、導入効果が具体的 | ⭐⭐ 事実の列挙が中心 | ⭐⭐⭐ インフラや運用への示唆が短くある | ⭐⭐⭐⭐ ガバナンス、責任分担、使い分けに触れる |
+| 観点 | **🖥️ qwen3.6**<br>qwen3.6:35b-mlx | **⚡ Claude Haiku**<br>claude-haiku-5-5 | **🦉 ornith**<br>ornith-1.5:35b | **🔮 muse**<br>muse-glimmer-1.5 | **💠 qwen3.8**<br>qwen3.8:27b-mlx |
+|------|------|------|------|------|------|
+| **情報の深さ** | ⭐⭐⭐ 項目は多いが一言紹介が中心 | ⭐⭐⭐⭐ 日付・数値・条件まで記述 | ⭐⭐⭐ 技術項目は多いが説明は浅い | ⭐⭐ 簡潔で掘り下げが少ない | ⭐⭐⭐ 背景説明はあるが裏付けが弱い箇所あり |
+| **カバレッジ** | ⭐⭐⭐⭐ 海外・国内・事故まで幅広い | ⭐⭐⭐ 国内は厚いが海外の新着が少ない | ⭐⭐⭐⭐ ローカルLLM周辺が豊富 | ⭐⭐⭐ 主要項目に絞った構成 | ⭐⭐⭐⭐ 音声AIや地域の話題も収録 |
+| **国内AI動向** | ⭐⭐⭐ 源内と国産LLMを整理、旧情報が多い | ⭐⭐⭐⭐ 公式発表に基づく今週の動きが充実 | ⭐⭐⭐ 政府と企業に触れるが旧情報が中心 | ⭐⭐ 概略にとどまる | ⭐⭐⭐ 話題は多いが一部の根拠が不十分 |
+| **読みやすさ** | ⭐⭐⭐⭐ 見出しと箇条書きが明快 | ⭐⭐⭐ 丁寧だが注記が多く冗長 | ⭐⭐⭐ 10項目でやや散漫、不自然な表現あり | ⭐⭐⭐⭐ 短くまとまり読みやすい | ⭐⭐⭐⭐ 構成は整うが誤記らしき箇所あり |
+| **情報源の明示** | ⭐⭐ 自リポジトリの引用と旧記事の混在 | ⭐⭐⭐⭐ 確度と日付を明記、一部は省略出典 | ⭐⭐⭐ 一次リンクはあるが省略出典への依拠あり | ⭐⭐⭐⭐ 断定が控えめで大半にリンクあり | ⭐⭐ モデル名の不整合と根拠の弱い断定 |
+| **ビジネス視点** | ⭐⭐⭐ 調達と安全面の影響に言及 | ⭐⭐⭐ 実務上の注意はあるが市場分析は少ない | ⭐⭐⭐ 企業活用とデータ保管に言及 | ⭐⭐ 示唆は短い一言が中心 | ⭐⭐⭐ 企業・地域の事例はあるが分析は浅い |
 
 ---
 
 ### 総評
 
-今週はサイバー防御特化モデルの競争と、AIエージェントの実運用（源内、コロプラ）が目立った。qwen3.6は深さで優れるが、OpenAIの動きが抜けた。Haikuは確度の区別が丁寧な反面、内容は薄い。ローカル同士では、qwen3.8が最も幅広いものの、根拠の弱い情報まで取り込んでいる。ornithは簡潔で読みやすいが、対象期間外の話題や出典の不一致がある。qwen3.6は公式ブログを軸にした詳述型で、3者の中では比較的堅実だ。各記事を合わせて読むことで、技術の詳細、行政の一次情報、周辺の話題を補い合い、今週の全体像をより正確につかめる。
+今週は耐量子暗号への移行、源内と国産LLM、年末年始で新着が少ない中での旧情報の扱いが焦点でした。Haikuは日付と確度を明示する誠実さと国内の公式情報が強みですが、海外動向は薄めです。ローカル勢では、qwen3.6は網羅的ながら出典に難があり、ornithはHugging Face周辺の技術話題が豊富な一方で散漫です。museは簡潔で手堅いものの深さに欠け、qwen3.8は独自の話題が最も多い反面、未確認の断定が目立ちます。各記事を合わせて読むことで、話題の広がりと情報の確度の両方を補えます。
 
 ---
 
-### 機械可読スコア（必須）
+### 機械可読スコア
 
 </div>
 
@@ -645,11 +626,11 @@ Google / Anthropic / OpenAI がサイバー防衛モデルを三つ並べ、Anth
 <div class="past-col">
 <h3>🔬 モデル比較</h3>
 <ul class="article-list compact">
+  <li><a href="{{ site.baseurl }}/articles/compare/2027-0102">12/26〜1/2</a><span class="date">2027-01-02</span></li>
   <li><a href="{{ site.baseurl }}/articles/compare/2026-1226">12/19〜12/26</a><span class="date">2026-12-26</span></li>
   <li><a href="{{ site.baseurl }}/articles/compare/2026-1219">12/12〜12/19</a><span class="date">2026-12-19</span></li>
   <li><a href="{{ site.baseurl }}/articles/compare/2026-1212">12/5〜12/12</a><span class="date">2026-12-12</span></li>
   <li><a href="{{ site.baseurl }}/articles/compare/2026-1205">11/28〜12/5</a><span class="date">2026-12-05</span></li>
-  <li><a href="{{ site.baseurl }}/articles/compare/2026-1128">11/21〜11/28</a><span class="date">2026-11-28</span></li>
 </ul>
 <a href="{{ site.baseurl }}/articles/compare/" class="view-all">すべて見る →</a>
 </div>
@@ -657,11 +638,11 @@ Google / Anthropic / OpenAI がサイバー防衛モデルを三つ並べ、Anth
 <div class="past-col">
 <h3>🖥️ Ollama週次</h3>
 <ul class="article-list compact">
+  <li><a href="{{ site.baseurl }}/articles/weekly/2027-0102">12/26〜1/2</a><span class="date">2027-01-02</span></li>
   <li><a href="{{ site.baseurl }}/articles/weekly/2026-1226">12/19〜12/26</a><span class="date">2026-12-26</span></li>
   <li><a href="{{ site.baseurl }}/articles/weekly/2026-1219">12/12〜12/19</a><span class="date">2026-12-19</span></li>
   <li><a href="{{ site.baseurl }}/articles/weekly/2026-1212">12/5〜12/12</a><span class="date">2026-12-12</span></li>
   <li><a href="{{ site.baseurl }}/articles/weekly/2026-1205">11/28〜12/5</a><span class="date">2026-12-05</span></li>
-  <li><a href="{{ site.baseurl }}/articles/weekly/2026-1128">11/21〜11/28</a><span class="date">2026-11-28</span></li>
 </ul>
 <a href="{{ site.baseurl }}/articles/weekly/" class="view-all">すべて見る →</a>
 </div>
@@ -669,11 +650,11 @@ Google / Anthropic / OpenAI がサイバー防衛モデルを三つ並べ、Anth
 <div class="past-col">
 <h3>⚡ Haiku週次</h3>
 <ul class="article-list compact">
+  <li><a href="{{ site.baseurl }}/articles/haiku_weekly/2027-0102">12/26〜1/2</a><span class="date">2027-01-02</span></li>
   <li><a href="{{ site.baseurl }}/articles/haiku_weekly/2026-1226">12/19〜12/26</a><span class="date">2026-12-26</span></li>
   <li><a href="{{ site.baseurl }}/articles/haiku_weekly/2026-1219">12/12〜12/19</a><span class="date">2026-12-19</span></li>
   <li><a href="{{ site.baseurl }}/articles/haiku_weekly/2026-1212">12/5〜12/12</a><span class="date">2026-12-12</span></li>
   <li><a href="{{ site.baseurl }}/articles/haiku_weekly/2026-1205">11/28〜12/5</a><span class="date">2026-12-05</span></li>
-  <li><a href="{{ site.baseurl }}/articles/haiku_weekly/2026-1128">11/21〜11/28</a><span class="date">2026-11-28</span></li>
 </ul>
 <a href="{{ site.baseurl }}/articles/haiku_weekly/" class="view-all">すべて見る →</a>
 </div>
@@ -681,11 +662,11 @@ Google / Anthropic / OpenAI がサイバー防衛モデルを三つ並べ、Anth
 <div class="past-col">
 <h3>📅 月次まとめ</h3>
 <ul class="article-list compact">
+  <li><a href="{{ site.baseurl }}/articles/monthly/2027-01">2027年1月</a><span class="date">2027-01</span></li>
   <li><a href="{{ site.baseurl }}/articles/monthly/2026-12">2026年12月</a><span class="date">2026-12</span></li>
   <li><a href="{{ site.baseurl }}/articles/monthly/2026-11">2026年11月</a><span class="date">2026-11</span></li>
   <li><a href="{{ site.baseurl }}/articles/monthly/2026-10">2026年10月</a><span class="date">2026-10</span></li>
   <li><a href="{{ site.baseurl }}/articles/monthly/2026-09">2026年9月</a><span class="date">2026-09</span></li>
-  <li><a href="{{ site.baseurl }}/articles/monthly/2026-08">2026年8月</a><span class="date">2026-08</span></li>
 </ul>
 <a href="{{ site.baseurl }}/articles/monthly/" class="view-all">すべて見る →</a>
 </div>
